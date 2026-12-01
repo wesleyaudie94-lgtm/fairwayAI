@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');const C=require('./golf-core');const {toGeoJSON}=require('./mapping/lib');
+const base=[-29.8,30.8],P=(x,y)=>[base[0]+y/110574,base[1]+x/(111320*Math.cos(base[0]*Math.PI/180))];const box=(x1,y1,x2,y2)=>[P(x1,y1),P(x2,y1),P(x2,y2),P(x1,y2),P(x1,y1)];const geom=p=>p.map(([lat,lon])=>({lat,lon}));const way=(id,tags,p)=>({type:'way',id,tags,geometry:geom(p)});const course={osm:'way/1',lat:base[0],lng:base[1]};let n=0;const test=(name,f)=>{f();n++;console.log('PASS '+name)};
+test('Kloof query works without a province search',()=>assert.match(C.courseQuery(C.KLOOF_OSM),/way\(19982362\)/));
+test('unsafe query identifier rejected',()=>assert.throws(()=>C.courseQuery({...course,osm:'way/1;garbage'})));
+test('invalid course response rejected',()=>assert.throws(()=>C.validateOsmPack({elements:[way(2,{leisure:'golf_course'},box(-100,-100,500,100))]},course)));
+test('partial Overpass response rejected',()=>assert.throws(()=>C.validateOsmPack({elements:[way(1,{leisure:'golf_course'},box(-100,-100,500,100))],remark:'timeout'},course)));
+test('nearest polygon edge used rather than vertex',()=>assert(C.ringDistance(P(100,0),box(0,10,200,30))<11));
+test('point in polygon returns zero distance',()=>assert.equal(C.ringDistance(P(100,20),box(0,10,200,30)),0));
+const b=way(1,{leisure:'golf_course'},box(-100,-100,500,100));const line=way(2,{golf:'hole',ref:'1'},[P(0,0),P(250,0)]),green=way(3,{golf:'green'},box(250,-15,280,15));
+test('split relation boundary assembled in correct order',()=>{const r=b.geometry;const rel={type:'relation',id:1,tags:b.tags,members:[{type:'way',role:'outer',geometry:r.slice(0,3)},{type:'way',role:'outer',geometry:r.slice(2).reverse()}]};const z=C.buildGeo([rel,line,green],{osm:'relation/1'});assert(z.geo.hasBoundary);assert.equal(z.ng,1)});
+test('closed relation green accepted',()=>{const rel={type:'relation',id:3,tags:green.tags,members:[{type:'way',role:'outer',geometry:green.geometry}]};assert.equal(C.buildGeo([b,line,rel],course).ng,1)});
+test('green export preserves numbered association',()=>{const z=C.buildGeo([b,line,green],course);const fc=toGeoJSON({id:'way/1',name:'Synthetic'},z.geo);const g=fc.features.find(f=>f.properties.kind==='green');assert.equal(g.properties.hole,1);assert.notEqual(g.properties.status,'human_verified')});
+console.log(`${n}/${n} new mapping checks passed`);

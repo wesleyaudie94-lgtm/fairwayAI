@@ -1,0 +1,2 @@
+# OpenStreetMap course packs
+No live geometry is bundled with this release. Run `node mapping/kloof-pack.js` from the project folder, or run the optional GitHub Actions workflow `Fetch Kloof golf geometry`. Copy the generated `kloof.json` and `kloof-report.json` here before deploying. The app tries `course-packs/kloof.json` first, then Overpass directly. The pack is original OSM data, ODbL; attribution: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). Do not place proprietary GolfCore data here.
