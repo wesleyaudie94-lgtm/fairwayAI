@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "approvedOn": "2026-12-01",
+  "priorityRegions": ["johannesburg", "pretoria-centurion"],
+  "regions": [
+    {
+      "id": "durban-upper-highway",
+      "name": "Durban and Upper Highway",
+      "layouts": [
+        {
+          "id": "kloof",
+          "name": "Kloof Country Club"
+        },
+        {
+          "id": "cotswold-downs",
+          "name": "Cotswold Downs"
+        },
+        {
+          "id": "durban-country-club",
+          "name": "Durban Country Club"
+        },
+        {
+          "id": "royal-durban-golf-club",
+          "name": "Royal Durban Golf Club"
+        },
+        {
+          "id": "amanzimtoti-country-club",
+          "name": "Amanzimtoti Country Club"
+        }
+      ]
+    },
+    {
+      "id": "north-coast",
+      "name": "North Coast",
+      "layouts": [
+        {
+          "id": "mount-edgecombe-the-woods",
+          "name": "Mount Edgecombe \u2013 The Woods",
+          "club": "Mount Edgecombe",
+          "layout": "The Woods"
+        },
+        {
+          "id": "mount-edgecombe-the-lakes",
+          "name": "Mount Edgecombe \u2013 The Lakes",
+          "club": "Mount Edgecombe",
+          "layout": "The Lakes"
+        },
+        {
+          "id": "zimbali-country-club",
+          "name": "Zimbali Country Club"
+        },
+        {
+          "id": "zimbali-lakes",
+          "name": "Zimbali Lakes"
+        },
+        {
+          "id": "umhlali-country-club",
+          "name": "Umhlali Country Club"
+        },
+        {
+          "id": "princes-grant",
+          "name": "Prince\u2019s Grant"
+        },
+        {
+          "id": "simbithi-country-club",
+          "name": "Simbithi Country Club"
+        }
+      ]
+    },
+    {
+      "id": "south-wild-coast",
+      "name": "South Coast and Wild Coast",
+      "layouts": [
+        {
+          "id": "umdoni-park-golf-club",
+          "name": "Umdoni Park Golf Club"
+        },
+        {
+          "id": "selborne-golf-estate",
+          "name": "Selborne Golf Estate"
+        },
+        {
+          "id": "scottburgh-golf-club",
+          "name": "Scottburgh Golf Club"
+        },
+        {
+          "id": "umkomaas-golf-club",
+          "name": "Umkomaas Golf Club"
+        },
+        {
+          "id": "port-shepstone-country-club",
+          "name": "Port Shepstone Country Club"
+        },
+        {
+          "id": "margate-country-club",
+          "name": "Margate Country Club"
+        },
+        {
+          "id": "southbroom-golf-club",
+          "name": "Southbroom Golf Club"
+        },
+        {
+          "id": "wild-coast-sun-country-club",
+          "name": "Wild Coast Sun Country Club"
+        },
+        {
+          "id": "san-lameer",
+          "name": "San Lameer"
+        }
+      ]
+    },
+    {
+      "id": "midlands-drakensberg",
+      "name": "Midlands and Drakensberg",
+      "layouts": [
+        {
+          "id": "victoria-country-club",
+          "name": "Victoria Country Club"
+        },
+        {
+          "id": "maritzburg-golf-club",
+          "name": "Maritzburg Golf Club"
+        },
+        {
+          "id": "bosch-hoek-golf-club",
+          "name": "Bosch Hoek Golf Club"
+        },
+        {
+          "id": "gowrie-farm",
+          "name": "Gowrie Farm"
+        },
+        {
+          "id": "champagne-sports-resort",
+          "name": "Champagne Sports Resort"
+        },
+        {
+          "id": "underberg-country-club",
+          "name": "Underberg Country Club"
+        },
+        {
+          "id": "drakensberg-gardens-golf-club",
+          "name": "Drakensberg Gardens Golf Club"
+        }
+      ]
+    },
+    {
+      "id": "johannesburg",
+      "name": "Johannesburg and surrounding areas",
+      "layouts": [
+        {
+          "id": "royal-johannesburg-east",
+          "name": "Royal Johannesburg \u2013 East",
+          "club": "Royal Johannesburg",
+          "layout": "East"
+        },
+        {
+          "id": "royal-johannesburg-west",
+          "name": "Royal Johannesburg \u2013 West",
+          "club": "Royal Johannesburg",
+          "layout": "West"
+        },
+        {
+          "id": "randpark-firethorn",
+          "name": "Randpark \u2013 Firethorn",
+          "club": "Randpark",
+          "layout": "Firethorn"
+        },
+        {
+          "id": "randpark-bushwillow",
+          "name": "Randpark \u2013 Bushwillow",
+          "club": "Randpark",
+          "layout": "Bushwillow"
+        },
+        {
+          "id": "glendower-golf-club",
+          "name": "Glendower Golf Club"
+        },
+        {
+          "id": "houghton-golf-club",
+          "name": "Houghton Golf Club"
+        },
+        {
+          "id": "bryanston-country-club",
+          "name": "Bryanston Country Club"
+        },
+        {
+          "id": "wanderers-golf-club",
+          "name": "Wanderers Golf Club",
+          "mappingSource": {
+            "osm": "way/18826619",
+            "lat": -26.12946,
+            "lng": 28.05751,
+            "holes": 18,
+            "parTotal": 71,
+            "mapSource": "https://mapcarta.com/W18826619",
+            "courseSource": "https://www.wanderersgolfclub.co.za/WGC/course-information/"
+          }
+        },
+        {
+          "id": "killarney-country-club",
+          "name": "Killarney Country Club"
+        },
+        {
+          "id": "parkview-golf-club",
+          "name": "Parkview Golf Club"
+        },
+        {
+          "id": "dainfern-golf-estate",
+          "name": "Dainfern Golf Estate"
+        },
+        {
+          "id": "eagle-canyon-golf-club",
+          "name": "Eagle Canyon Golf Club"
+        },
+        {
+          "id": "jackal-creek-golf-estate",
+          "name": "Jackal Creek Golf Estate"
+        },
+        {
+          "id": "eye-of-africa-golf-estate",
+          "name": "Eye of Africa Golf Estate"
+        },
+        {
+          "id": "blair-atholl-golf-estate",
+          "name": "Blair Atholl Golf Estate"
+        },
+        {
+          "id": "steyn-city",
+          "name": "Steyn City"
+        },
+        {
+          "id": "country-club-johannesburg-woodmead",
+          "name": "Country Club Johannesburg \u2013 Woodmead",
+          "club": "Country Club Johannesburg",
+          "layout": "Woodmead"
+        },
+        {
+          "id": "country-club-johannesburg-rocklands",
+          "name": "Country Club Johannesburg \u2013 Rocklands",
+          "club": "Country Club Johannesburg",
+          "layout": "Rocklands"
+        },
+        {
+          "id": "kyalami-country-club",
+          "name": "Kyalami Country Club"
+        },
+        {
+          "id": "serengeti-golf-estate",
+          "name": "Serengeti Golf Estate"
+        },
+        {
+          "id": "ebotse-golf-estate",
+          "name": "Ebotse Golf Estate"
+        },
+        {
+          "id": "modderfontein-golf-club",
+          "name": "Modderfontein Golf Club"
+        }
+      ]
+    },
+    {
+      "id": "pretoria-centurion",
+      "name": "Pretoria and Centurion",
+      "layouts": [
+        {
+          "id": "pretoria-country-club",
+          "name": "Pretoria Country Club"
+        },
+        {
+          "id": "copperleaf-the-els-club",
+          "name": "Copperleaf \u2013 The Els Club",
+          "club": "Copperleaf",
+          "layout": "The Els Club"
+        },
+        {
+          "id": "silver-lakes-golf-estate",
+          "name": "Silver Lakes Golf Estate"
+        }
+      ]
+    }
+  ]
+}

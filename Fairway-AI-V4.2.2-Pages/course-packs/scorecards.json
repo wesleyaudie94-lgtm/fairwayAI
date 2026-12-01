@@ -1,0 +1,14 @@
+{
+  "killarney-country-club": {
+    "source": "https://www.killarneycountryclub.co.za/wp-content/uploads/killarney-score-cards-PRINT-2.pdf",
+    "variants": [
+      {"name":"Club card","gender":"Men","par":[4,4,4,3,5,3,4,4,4,4,4,4,4,3,5,4,3,4],"si":[13,11,5,7,15,17,3,9,1,2,6,12,4,14,18,8,16,10]},
+      {"name":"Club card","gender":"Women","par":[4,4,4,3,5,3,5,4,4,5,4,4,4,3,5,4,3,4],"si":[13,7,5,11,1,17,9,15,3,10,6,12,2,16,14,8,18,4]}
+    ]
+  },
+  "pretoria-country-club": {
+    "reference": "https://www.golfify.io/courses/pretoria-country-club",
+    "crossCheck": "https://18birdies.com/golf-courses/club/bd41a3d0-86ac-11e8-8c28-020000005b00/pretoria-country-club",
+    "par":[4,4,4,5,3,4,4,3,5,4,4,5,4,3,4,3,4,5]
+  }
+}

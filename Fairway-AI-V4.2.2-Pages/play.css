@@ -1,0 +1,93 @@
+﻿.premium-play {
+  --lime: #c6fa5b;
+  background: radial-gradient(ellipse at 50% 40%, #293c23, #0d120e 72%);
+  color: #f4f7f1;
+  padding: clamp(9px, 2vw, 20px);
+  border-color: #415442;
+}
+.premium-play .golfhead strong { color: #f4f7f1; }
+.premium-play .golfhead small, .premium-play .mu { color: #d0dccd; }
+.premium-play .holebar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 12px);
+  max-width: 520px;
+  margin: 0 auto 14px;
+}
+.premium-play .holebar button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 16px;
+  background: #171f19;
+  color: #f5f8f3;
+  border: 1px solid #52634e;
+  font-weight: 750;
+}
+.premium-play .holebar .active, .premium-play .gps-action {
+  color: #111a0c;
+  background: var(--lime);
+  border-color: #e7ffb0;
+}
+.premium-play .distance-strip div {
+  background: linear-gradient(145deg, #303f2b, #141d16);
+  border: 1px solid #627755;
+  color: #e2eddc;
+  padding-inline: 3px;
+}
+.premium-play .distance-strip strong { color: var(--lime); font-variant-numeric: tabular-nums; }
+.premium-play .artstage { margin-top: 10px; }
+.premium-play .holeart svg { min-height: 0; width: 100%; display: block; }
+.premium-play .arttools { top: 12px; right: 9px; bottom: auto; }
+.premium-play .arttools button {
+  background: #101a12ed;
+  color: #f5f8f0;
+  border: 1px solid #9aaa80;
+  border-radius: 14px;
+  min-height: 44px;
+}
+.premium-play .arttools span { color: var(--lime); }
+.premium-play .artfooter { background: #182318; border-color: #5f7255; }
+.premium-play .artfooter button { min-height: 44px; }
+.premium-play .shot-count { color: #f3f6f0; }
+.play-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.premium-play button:focus-visible { outline: 3px solid #eef9dc; outline-offset: 2px; }
+.premium-play .holebar button { width: 100%; max-width: 70px; justify-self: center; }
+.premium-play .no-geometry { min-height: 0; padding: 12px; background: #142216; }
+.premium-play .no-geometry .empty { position: static; max-width: none; background: transparent; padding: 0; }
+.premium-play .artstage:has(.no-geometry) .arttools { display: none; }
+@media (max-width: 420px) {
+  .premium-play .artfooter { gap: 4px; }
+  .premium-play .artfooter .b { padding-inline: 7px; }
+}
+
+.premium-play .expanded-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #0b130e;
+  border-radius: 0;
+}
+.expanded-stage #mapslot { width: min(100%, 780px); }
+.expanded-stage .holeart svg { max-height: 100dvh; }
+.expanded-stage .arttools { top: max(12px, env(safe-area-inset-top)); right: 12px; }
+.expanded-map-active { overflow: hidden; }
+.auto-advance { display: inline-flex; gap: 8px; align-items: center; margin: 10px 0; }
+.auto-advance input { width: auto; }
+
+/* Keep full-map controls aligned with the illustrated stage on wide screens. */
+.premium-play .expanded-stage {
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.expanded-stage .arttools {
+  right: max(12px, calc((100% - 780px) / 2 + 12px));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+  overflow-y: auto;
+}
+.expanded-stage .holeart svg {
+  height: 100dvh;
+}
