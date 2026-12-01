@@ -1,0 +1,35 @@
+{
+    "version":  1,
+    "courses":  {
+                    "way/19982362":  {
+                                         "file":  "way-19982362.json",
+                                         "name":  "Kloof Country Club",
+                                         "holes":  18,
+                                         "greens":  18,
+                                         "missing":  [
+
+                                                     ]
+                                     }
+                },
+    "layouts":  {
+                    "kloof":  {
+                                  "greens":  18,
+                                  "osm":  "way/19982362",
+                                  "holes":  18,
+                                  "lat":  -29.79818,
+                                  "lng":  30.82726,
+                                  "file":  "way-19982362.json"
+                              },
+                    "wanderers-golf-club":  {
+                                                "file":  "layout-wanderers-golf-club.json",
+                                                "osm":  "way/18826619",
+                                                "lat":  -26.12946,
+                                                "lng":  28.05751,
+                                                "holes":  18,
+                                                "greens":  18,
+                                                "missing":  [
+
+                                                            ]
+                                            }
+                }
+}
