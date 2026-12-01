@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fairway AI: map review</title>
+<link rel="stylesheet" href="../vendor/maplibre-gl.css"><script src="../vendor/maplibre-gl.js"></script>
+<style>
+:root{--bg:#090D0B;--card:#141A16;--pn:#1C241F;--tx:#fff;--mu:#A5AEA7;--gr:#B7FF00;--ln:#27312B;--on:#090D0B}
+@media(prefers-color-scheme:light){:root{--bg:#F5F2E8;--card:#FFFEF8;--pn:#EAE8DC;--tx:#1B261E;--mu:#69736A;--gr:#245C3A;--ln:#D9D6C6;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:380px 1fr;height:100vh}
+aside{overflow:auto;padding:12px;border-right:1px solid var(--ln)}#map{height:100vh}h1{font-size:1.1rem;margin:0 0 6px}h3{margin:12px 0 4px;font-size:.9rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+button,input,select{font:inherit;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}button{cursor:pointer}button.p{background:var(--gr);color:var(--on);border:0;font-weight:700}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px;margin:6px 0}.mu{color:var(--mu);font-size:.8rem}.warn{border-left:4px solid #FFB020;background:var(--pn);padding:6px 8px;border-radius:6px;margin:6px 0;font-size:.8rem}
+.chip{display:inline-block;border-radius:99px;padding:1px 8px;font-size:.72rem;border:1px solid currentColor}.s-human_verified{color:#2EBD6B}.s-existing_verified{color:#2EB8B0}.s-existing_unchecked{color:#9AA0A6}.s-ai_proposed{color:#FF9F1C}.s-missing{color:#FF5A5F}.s-rejected{color:#FF5A5F;text-decoration:line-through}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.hole{cursor:pointer}.hole.sel{outline:2px solid var(--gr)}.mk{background:var(--gr);color:var(--on);border-radius:50%;width:22px;height:22px;text-align:center;font-weight:700;font-size:12px;line-height:22px;border:2px solid #fff}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:55vh 45vh}#map{height:55vh;order:-1}}
+</style></head><body>
+<aside><h1>Fairway AI: map review</h1><div class="mu">Desktop review of proposed course maps. Nothing here is verified until you accept it.</div>
+<div id="banner"></div>
+<h3>1. Load a file</h3><div class="row"><input type="file" id="file" accept=".geojson,.json"><button id="demo">Load synthetic demo</button></div>
+<h3>2. Reviewer</h3><input id="who" placeholder="Your name (recorded on accepted items)">
+<h3>Summary</h3><div id="sum" class="c mu">No file loaded.</div>
+<h3>Selected feature</h3><div id="sel" class="c mu">Click a feature on the map or a hole below.</div>
+<h3>Holes</h3><div id="holes"></div>
+<h3>Aerial imagery (optional)</h3><div class="warn">Off by default. Only enter a tile address you are <b>licensed to use here</b>. Esri World Imagery may be used to trace inside OpenStreetMap editors (use the iD/JOSM buttons, which have it built in). Do not paste imagery addresses from sources whose terms you have not read.</div>
+<input id="tile" placeholder="https://.../{z}/{x}/{y}.jpg" style="width:100%"><input id="attr" placeholder="Required attribution text" style="width:100%;margin-top:4px"><label class="mu"><input type="checkbox" id="img"> show imagery</label>
+<h3>Export</h3><div class="row"><button id="exA">Reviewed GeoJSON (all)</button><button id="exH" class="p">Accepted only (for the app)</button></div>
+<div class="mu" style="margin-top:8px">Basemap: OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap contributors.</div></aside>
+<div id="map"></div>
+<script>
+const LAB={human_verified:'Human verified geometry',existing_verified:'Existing verified geometry (automatic cross-checks only, not human reviewed)',existing_unchecked:'Existing geometry, not cross-checked',ai_proposed:'AI proposed geometry',missing:'Missing geometry',rejected:'Rejected'};
+const $=id=>document.getElementById(id);let FC=null,KEY='',ST={decisions:{},holes:{},moves:{}},SEL=null,MOVE=false,M=null,MK=[],ready=false;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const eff=f=>({...f.properties,status:ST.decisions[f.id]||f.properties.status,hole:ST.holes[f.id]!==undefined?ST.holes[f.id]:f.properties.hole});
+const geom=f=>ST.moves[f.id]?{type:'Point',coordinates:ST.moves[f.id]}:f.geometry;
+const save=()=>{try{localStorage.setItem('fw-review:'+KEY,JSON.stringify({...ST,who:$('who').value}))}catch(e){}};
+function load(fc,name){FC=fc;KEY=(fc.properties&&fc.properties.course)||name;ST={decisions:{},holes:{},moves:{}};try{const s=JSON.parse(localStorage.getItem('fw-review:'+KEY)||'null');if(s){ST={decisions:s.decisions||{},holes:s.holes||{},moves:s.moves||{}};$('who').value=s.who||''}}catch(e){}SEL=null;
+ $('banner').innerHTML=(fc.properties&&fc.properties.synthetic)?'<div class="warn" style="border-color:#FF5A5F"><b>SYNTHETIC DEMO DATA.</b> This is not a real course. It only lets you try the tool.</div>':'';draw()}
+function holeInfo(){const H={};FC.features.forEach(f=>{const p=eff(f);if(p.kind!='hole_line'||p.hole==null)return;(H[p.hole]=H[p.hole]||[]).push(f)});return H}
+function draw(){if(!FC)return;const c={};FC.features.forEach(f=>{const s=eff(f).status;c[s]=(c[s]||0)+1});
+ $('sum').innerHTML=esc(FC.properties.course_name||KEY)+'<br>'+Object.keys(LAB).map(k=>`<span class="chip s-${k}">${c[k]||0}</span> ${LAB[k]}`).join('<br>')+'<br><br>'+esc(FC.properties.note||'');
+ const H=holeInfo(),miss=FC.features.filter(f=>f.properties.status=='missing'&&!H[f.properties.hole]),unn=FC.features.filter(f=>eff(f).kind=='hole_line'&&eff(f).hole==null&&f.geometry);let h='';
+ Object.keys(H).sort((a,b)=>a-b).forEach(n=>{const f=H[n][0],p=eff(f),v=p.validation;h+=`<div class="c hole ${SEL==f.id?'sel':''}" onclick="pick('${f.id}',true)"><b>Hole ${n}</b> <span class="chip s-${p.status}">${LAB[p.status].split(' (')[0]}</span><div class="mu">${v?`playing line ${v.playing} m${v.range?` vs card ${v.range[0]}-${v.range[1]} m: <b>${v.status}</b>`:' (no card yardage)'}${v.dogleg?' · dogleg (straight line '+v.straight+' m)':''}`:'no check'}</div></div>`});
+ unn.forEach(f=>{const p=eff(f);h+=`<div class="c hole ${SEL==f.id?'sel':''}" onclick="pick('${f.id}',true)"><b>Unnumbered line</b> (suggested ${p.suggested_hole||'?'}) <span class="chip s-${p.status}">${LAB[p.status].split(' (')[0]}</span><div class="mu">${esc((p.evidence||[]).slice(-1)[0]||'')}</div></div>`});
+ miss.sort((a,b)=>a.properties.hole-b.properties.hole).forEach(f=>{h+=`<div class="c"><b>Hole ${f.properties.hole}</b> <span class="chip s-missing">Missing geometry</span></div>`});$('holes').innerHTML=h||'<div class="mu">No holes.</div>';sel();ready&&upd()}
+function sel(){const f=FC&&FC.features.find(x=>x.id==SEL);if(!f){$('sel').innerHTML='Click a feature on the map or a hole below.';return}const p=eff(f),pt=geom(f).type=='Point';const ctr=(g=>{const a=g.type=='Point'?[g.coordinates]:g.type=='LineString'?g.coordinates:g.coordinates[0];return[a.reduce((s,q)=>s+q[0],0)/a.length,a.reduce((s,q)=>s+q[1],0)/a.length]})(geom(f));
+ $('sel').innerHTML=`<b>${esc(p.kind)}${p.hole!=null?' (hole '+p.hole+')':''}</b> <span class="chip s-${p.status}">${LAB[p.status]}</span><div class="mu">Source: ${esc(p.source||'')}</div><ul class="mu" style="margin:4px 0;padding-left:18px">${(p.evidence||[]).map(e=>'<li>'+esc(e)+'</li>').join('')}</ul>
+ <div class="row"><button class="p" onclick="decide('human_verified')">Accept</button><button onclick="decide('rejected')">Reject</button><button onclick="decide(null)">Reset</button></div>
+ <div class="row" style="margin-top:6px">Hole number <input id="hn" type="number" min="1" max="18" value="${p.hole==null?'':p.hole}" style="width:64px" onchange="setHole(this.value)">${pt?`<button onclick="MOVE=!MOVE;this.textContent=MOVE?'Click the map…':'Move point'">Move point</button>`:''}</div>
+ <div class="row" style="margin-top:6px"><a href="https://www.openstreetmap.org/edit?editor=id#map=19/${ctr[1].toFixed(6)}/${ctr[0].toFixed(6)}" target="_blank" rel="noopener">Correct in iD (Esri imagery built in)</a> · <a href="http://127.0.0.1:8111/load_and_zoom?left=${(ctr[0]-.002).toFixed(5)}&right=${(ctr[0]+.002).toFixed(5)}&bottom=${(ctr[1]-.002).toFixed(5)}&top=${(ctr[1]+.002).toFixed(5)}" target="_blank">Zoom JOSM here</a></div>
+ <div class="mu">To correct a shape: open iD or JOSM, trace over the imagery, and upload to OpenStreetMap. Re-run the pipeline later to pick the correction up.</div>`}
+function pick(id,fly){SEL=id;draw();if(fly&&M){const f=FC.features.find(x=>x.id==id);if(f&&f.geometry){const b=new maplibregl.LngLatBounds(),g=geom(f),a=g.type=='Point'?[g.coordinates]:g.type=='LineString'?g.coordinates:g.coordinates[0];a.forEach(q=>b.extend(q));M.fitBounds(b,{padding:80,maxZoom:18})}}}
+function decide(s){if(!SEL)return;if(s)ST.decisions[SEL]=s;else delete ST.decisions[SEL];save();draw()}
+function setHole(v){if(!SEL)return;const n=parseInt(v);if(n>=1&&n<=18)ST.holes[SEL]=n;else delete ST.holes[SEL];if(ST.decisions[SEL]=='human_verified')delete ST.decisions[SEL];save();draw()}
+function exportFC(onlyOK){const who=$('who').value||'unnamed reviewer',at=new Date().toISOString();const fs=FC.features.filter(f=>f.geometry).map(f=>{const p=eff(f),g=geom(f);const moved=!!ST.moves[f.id];return{type:'Feature',id:f.id,geometry:g,properties:{...p,...(p.status=='human_verified'?{review:{by:who,at,moved}}:{})}}}).filter(f=>!onlyOK||f.properties.status=='human_verified');
+ const blob=new Blob([JSON.stringify({type:'FeatureCollection',properties:{...FC.properties,reviewed:at,reviewer:who,only_human_verified:!!onlyOK},features:fs})],{type:'application/geo+json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(KEY||'course').replace(/[^a-z0-9]+/gi,'-')+(onlyOK?'-human-verified':'-reviewed')+'.geojson';a.click()}
+const COL=['match',['get','status'],'human_verified','#2EBD6B','existing_verified','#2EB8B0','existing_unchecked','#9AA0A6','ai_proposed','#FF9F1C','rejected','#FF5A5F','#888'];
+function upd(){if(!M||!ready||!FC)return;const P=[],L=[],T=[];FC.features.forEach(f=>{if(!f.geometry)return;const p=eff(f);if(p.status=='rejected')return;const g=geom(f),ft={type:'Feature',id:f.id,geometry:g,properties:{...p,fid:f.id,evidence:undefined,validation:undefined}};(g.type=='Polygon'?P:g.type=='LineString'?L:T).push(ft)});
+ ['poly','line','pt'].forEach((n,i)=>M.getSource(n).setData({type:'FeatureCollection',features:[P,L,T][i]}));M.setFilter('hl',['==',['get','fid'],SEL||'']);
+ MK.forEach(m=>m.remove());MK=[];L.filter(f=>f.properties.kind=='hole_line'&&f.properties.hole!=null).forEach(f=>{const c=f.geometry.coordinates,e=document.createElement('div');e.className='mk';e.textContent=f.properties.hole;MK.push(new maplibregl.Marker({element:e}).setLngLat(c[0]).addTo(M))})}
+function initMap(){M=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[25,-29],zoom:5,attributionControl:{compact:false}});
+ M.on('load',()=>{['poly','line','pt'].forEach(n=>M.addSource(n,{type:'geojson',data:{type:'FeatureCollection',features:[]}}));
+  M.addLayer({id:'pf',type:'fill',source:'poly',paint:{'fill-color':COL,'fill-opacity':.28}});M.addLayer({id:'po',type:'line',source:'poly',paint:{'line-color':COL,'line-width':2}});
+  M.addLayer({id:'lu',type:'line',source:'line',filter:['==',['get','status'],'ai_proposed'],paint:{'line-color':COL,'line-width':4,'line-dasharray':[2,1.5]}});M.addLayer({id:'ll',type:'line',source:'line',filter:['!=',['get','status'],'ai_proposed'],paint:{'line-color':COL,'line-width':4}});
+  M.addLayer({id:'pc',type:'circle',source:'pt',paint:{'circle-radius':6,'circle-color':COL,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+  M.addLayer({id:'hl',type:'line',source:'line',filter:['==',['get','fid'],''],paint:{'line-color':'#fff','line-width':8,'line-opacity':.5}},'lu');ready=true;upd();fit()});
+ M.on('click',e=>{if(MOVE&&SEL){const f=FC.features.find(x=>x.id==SEL);if(f&&geom(f).type=='Point'){ST.moves[SEL]=[e.lngLat.lng,e.lngLat.lat];if(ST.decisions[SEL]=='human_verified')delete ST.decisions[SEL];MOVE=false;save();draw();return}}
+  const hits=M.queryRenderedFeatures(e.point,{layers:['pc','ll','lu','pf']});if(hits.length)pick(hits[0].properties.fid)})}
+function fit(){if(!FC||!M||!ready)return;const b=new maplibregl.LngLatBounds();let n=0;FC.features.forEach(f=>{if(!f.geometry)return;const g=geom(f),a=g.type=='Point'?[g.coordinates]:g.type=='LineString'?g.coordinates:g.coordinates[0];a.forEach(q=>{b.extend(q);n++})});if(n)M.fitBounds(b,{padding:60,maxZoom:17,duration:0})}
+function imagery(){if(!M||!ready)return;if(M.getLayer('img'))M.removeLayer('img');if(M.getSource('img'))M.removeSource('img');const u=$('tile').value.trim();if(!$('img').checked||!u)return;if(!$('attr').value.trim()){alert('Enter the required attribution text first.');$('img').checked=false;return}
+ M.addSource('img',{type:'raster',tiles:[u],tileSize:256,attribution:$('attr').value.trim()});M.addLayer({id:'img',type:'raster',source:'img'},'pf')}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{try{load(JSON.parse(t),f.name);fit()}catch(x){alert('Not a valid GeoJSON file.')}})};
+$('demo').onclick=()=>fetch('sample/synthetic-demo.geojson').then(r=>r.json()).then(j=>{load(j,'demo');fit()}).catch(()=>alert('Could not load the demo (open this page from your website, not as a local file).'));
+$('exA').onclick=()=>FC&&exportFC(false);$('exH').onclick=()=>FC&&exportFC(true);$('who').onchange=save;$('img').onchange=imagery;$('tile').onchange=imagery;
+if(window.maplibregl)initMap();
+</script></body></html>

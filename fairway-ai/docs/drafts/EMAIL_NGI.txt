@@ -1,0 +1,17 @@
+To: [NGI contact: find the current address on the NGI website; I have not verified one]
+Subject: Request to confirm permitted use of 25 cm aerial imagery for golf-course feature mapping
+
+Dear NGI team,
+
+I am building a small, non-commercial golf mapping prototype for South Africa. I would like to use NGI's 25 cm aerial imagery for a few hundred golf-course areas to help identify greens, tees, fairways, bunkers and water hazards, and to publish the resulting vector data openly on OpenStreetMap.
+
+Please could you confirm in writing:
+1. Whether the imagery may be used for automated or semi-automated feature extraction (including open-source computer-vision models), as well as manual tracing.
+2. Whether vector data derived from it may be published under the Open Database Licence (ODbL) on OpenStreetMap.
+3. Whether I may download and keep copies of the imagery for those golf-course areas, and under what conditions or fees.
+4. The attribution wording you require.
+
+I am happy to credit NGI as the imagery source. Thank you for your time.
+
+Kind regards,
+[Your name and contact details]
