@@ -1,0 +1,8 @@
+# Only needed if you deploy with the Wrangler command line tool. The dashboard method in the README does not need this file.
+name = "fairway-golfcore-proxy"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-NAME.github.io"
+# Do NOT put the key here. Run:  npx wrangler secret put GOLFCORE_KEY

@@ -1,0 +1,11 @@
+To: [Use the contact route given on Esri's "World Imagery in OpenStreetMap" page; I have not verified an address]
+Subject: Question about machine-assisted tracing of Esri World Imagery for OpenStreetMap
+
+Hello,
+
+I understand Esri permits people to trace features and validate edits from World Imagery when creating vector data for OpenStreetMap. I am preparing a small non-commercial workflow in which software proposes golf-course features (greens, tees, bunkers, water) and a person then reviews, corrects and uploads each one to OpenStreetMap.
+
+Please could you confirm whether machine-assisted feature proposals (for example segmentation run on imagery viewed in a mapping editor) are within that permission, or whether only manual tracing is covered. Until I hear from you I will only trace by hand and will not download or process World Imagery automatically.
+
+Thank you,
+[Your name and contact details]
