@@ -1,35 +1,237 @@
 {
-    "version":  1,
-    "courses":  {
-                    "way/19982362":  {
-                                         "file":  "way-19982362.json",
-                                         "name":  "Kloof Country Club",
-                                         "holes":  18,
-                                         "greens":  18,
-                                         "missing":  [
-
-                                                     ]
-                                     }
-                },
-    "layouts":  {
-                    "kloof":  {
-                                  "greens":  18,
-                                  "osm":  "way/19982362",
-                                  "holes":  18,
-                                  "lat":  -29.79818,
-                                  "lng":  30.82726,
-                                  "file":  "way-19982362.json"
-                              },
-                    "wanderers-golf-club":  {
-                                                "file":  "layout-wanderers-golf-club.json",
-                                                "osm":  "way/18826619",
-                                                "lat":  -26.12946,
-                                                "lng":  28.05751,
-                                                "holes":  18,
-                                                "greens":  18,
-                                                "missing":  [
-
-                                                            ]
-                                            }
-                }
+  "version": 1,
+  "courses": {
+    "way/19982362": {
+      "file": "way-19982362.json",
+      "name": "Kloof Country Club",
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    }
+  },
+  "layouts": {
+    "kloof": {
+      "greens": 18,
+      "osm": "way/19982362",
+      "holes": 18,
+      "lat": -29.79818,
+      "lng": 30.82726,
+      "file": "way-19982362.json"
+    },
+    "wanderers-golf-club": {
+      "file": "layout-wanderers-golf-club.json",
+      "osm": "way/18826619",
+      "lat": -26.12946,
+      "lng": 28.05751,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "eagle-canyon-golf-club": {
+      "file": "layout-eagle-canyon-golf-club.json",
+      "name": "Eagle Canyon Golf Club",
+      "osm": "way/434887154",
+      "lat": -26.08964065,
+      "lng": 27.9161964,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "royal-johannesburg-east": {
+      "file": "layout-royal-johannesburg-east.json",
+      "name": "Royal Johannesburg – East",
+      "osm": "relation/19820891",
+      "lat": -26.14993265,
+      "lng": 28.1110841,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "mount-edgecombe-the-lakes": {
+      "file": "layout-mount-edgecombe-the-lakes.json",
+      "name": "Mount Edgecombe – The Lakes",
+      "osm": "relation/14638768",
+      "lat": -29.72468805,
+      "lng": 31.049273,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "pretoria-country-club": {
+      "file": "layout-pretoria-country-club.json",
+      "name": "Pretoria Country Club",
+      "osm": "way/4253236",
+      "lat": -25.78249235,
+      "lng": 28.2540354,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "killarney-country-club": {
+      "file": "layout-killarney-country-club.json",
+      "name": "Killarney Country Club",
+      "osm": "relation/11078020",
+      "lat": -26.153523800000002,
+      "lng": 28.05855435,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "umkomaas-golf-club": {
+      "file": "layout-umkomaas-golf-club.json",
+      "name": "Umkomaas Golf Club",
+      "osm": "way/1104025559",
+      "lat": -30.2096539,
+      "lng": 30.791352500000002,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "port-shepstone-country-club": {
+      "file": "layout-port-shepstone-country-club.json",
+      "name": "Port Shepstone Country Club",
+      "osm": "way/126507493",
+      "lat": -30.72817795,
+      "lng": 30.45652315,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "steyn-city": {
+      "file": "layout-steyn-city.json",
+      "name": "Steyn City",
+      "osm": "relation/22225525",
+      "lat": -25.97111375,
+      "lng": 27.9900624,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "royal-durban-golf-club": {
+      "file": "layout-royal-durban-golf-club.json",
+      "name": "Royal Durban Golf Club",
+      "osm": "way/1102335374",
+      "lat": -29.84470975,
+      "lng": 31.013946400000002,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "kyalami-country-club": {
+      "file": "layout-kyalami-country-club.json",
+      "name": "Kyalami Country Club",
+      "osm": "way/28768782",
+      "lat": -25.9758999,
+      "lng": 28.059279850000003,
+      "holes": 18,
+      "greens": 0,
+      "mode": "basic"
+    },
+    "ebotse-golf-estate": {
+      "file": "layout-ebotse-golf-estate.json",
+      "name": "Ebotse Golf Estate",
+      "osm": "way/1573161116",
+      "lat": -26.1484271,
+      "lng": 28.34971615,
+      "holes": 18,
+      "greens": 0,
+      "mode": "basic"
+    },
+    "country-club-johannesburg-woodmead": {
+      "file": "layout-country-club-johannesburg-woodmead.json",
+      "name": "Country Club Johannesburg – Woodmead",
+      "osm": "way/4342175",
+      "lat": -26.04521015,
+      "lng": 28.07518185,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "country-club-johannesburg-rocklands": {
+      "file": "layout-country-club-johannesburg-rocklands.json",
+      "name": "Country Club Johannesburg – Rocklands",
+      "osm": "way/4342175",
+      "lat": -26.05570505,
+      "lng": 28.078011699999998,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    },
+    "royal-johannesburg-west": {
+      "file": "layout-royal-johannesburg-west.json",
+      "name": "Royal Johannesburg – West",
+      "osm": "way/1449655778",
+      "lat": -26.15627555,
+      "lng": 28.1034958,
+      "holes": 18,
+      "greens": 7,
+      "missing": [],
+      "mode": "mixed"
+    },
+    "glendower-golf-club": {
+      "file": "layout-glendower-golf-club.json",
+      "name": "Glendower Golf Club",
+      "osm": "way/12785152",
+      "lat": -26.155517449999998,
+      "lng": 28.139687799999997,
+      "holes": 18,
+      "greens": 17,
+      "missing": [],
+      "mode": "mixed"
+    },
+    "silver-lakes-golf-estate": {
+      "file": "layout-silver-lakes-golf-estate.json",
+      "name": "Silver Lakes Golf Estate",
+      "osm": "relation/21450776",
+      "lat": -25.7724159,
+      "lng": 28.371056449999998,
+      "holes": 18,
+      "greens": 17,
+      "missing": [],
+      "mode": "mixed"
+    },
+    "parkview-golf-club": {
+      "file": "layout-parkview-golf-club.json",
+      "name": "Parkview Golf Club",
+      "osm": "relation/21440714",
+      "lat": -26.15901645,
+      "lng": 28.018533400000003,
+      "holes": 18,
+      "greens": 8,
+      "missing": [],
+      "mode": "mixed"
+    },
+    "dainfern-golf-estate": {
+      "file": "layout-dainfern-golf-estate.json",
+      "name": "Dainfern Golf Estate",
+      "osm": "relation/21444399",
+      "lat": -25.98473035,
+      "lng": 27.998186099999998,
+      "holes": 18,
+      "greens": 1,
+      "missing": [],
+      "mode": "mixed"
+    },
+    "eye-of-africa-golf-estate": {
+      "file": "layout-eye-of-africa-golf-estate.json",
+      "name": "Eye of Africa Golf Estate",
+      "osm": "way/1562454891",
+      "lat": -26.37204285,
+      "lng": 28.01940485,
+      "holes": 18,
+      "greens": 0,
+      "missing": [],
+      "mode": "basic"
+    },
+    "amanzimtoti-country-club": {
+      "file": "layout-amanzimtoti-country-club.json",
+      "name": "Amanzimtoti Country Club",
+      "osm": "relation/10697998",
+      "lat": -30.0084422,
+      "lng": 30.9297136,
+      "holes": 18,
+      "greens": 18,
+      "missing": []
+    }
+  }
 }

@@ -1,12 +1,12 @@
 const PREFIX = 'fairway-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + '4.2.0';
+const CACHE = PREFIX + '4.3.0';
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path, scope).href;
 const INDEX = 'course-packs/index.json';
 const SHELL = [
-  './', 'index.html', 'APPROVED_COURSES.json', INDEX,
-  'golf-core.js?v=4.2.0', 'hole-view.js?v=4.2.0', 'play.css?v=4.2.0',
-  'assets/turf-grain.png', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
+  './', 'index.html', 'APPROVED_COURSES.json', INDEX, 'course-packs/context.json', 'course-packs/scorecards.json',
+  'golf-core.js?v=4.3.0', 'hole-view.js?v=4.3.0', 'play.css?v=4.3.0',
+  'assets/turf-grain.png', 'assets/fairway-detail.png', 'assets/sand-grain.png', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
   'manifest.webmanifest', 'icon.svg'
 ];
 const packPath = file => /^(?:kloof|(?:node|way|relation)-\d+|layout-[a-z0-9]+(?:-[a-z0-9]+)*)\.json$/.test(file);

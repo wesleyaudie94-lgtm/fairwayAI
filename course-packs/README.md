@@ -1,6 +1,6 @@
 # Bundled course geometry
 
-The offline catalogue contains Kloof Country Club and Wanderers Golf Club. The application precaches every pack listed by layout ID during installation.
+The offline catalogue contains Kloof Country Club, Wanderers Golf Club, Royal Johannesburg East, Eagle Canyon, Pretoria Country Club and Mount Edgecombe - The Lakes. The application precaches every pack listed by layout ID during installation.
 
 The packs are derived from real course exports and use OpenStreetMap contributor data under the ODbL. See https://www.openstreetmap.org/copyright. The source checksums are recorded in each pack. Geographical matching checks are not a field survey. Tee distances and stroke indexes are only included where supported by appropriate sources.
 

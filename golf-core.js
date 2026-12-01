@@ -15,6 +15,40 @@ function courseQuery(c){const m=/^(way|relation|node)\/(\d+)$/.exec(c.osm||'');i
 function validateOsmPack(j,c){if(!j||!Array.isArray(j.elements)||!j.elements.length)throw Error('Empty or invalid Overpass JSON');if(j.remark)throw Error('Incomplete Overpass response: '+j.remark);if(!j.elements.some(e=>e.type+'/'+e.id===c.osm&&e.tags?.leisure==='golf_course'))throw Error('OSM response does not contain the selected golf course');return j}
 // Distance to a polygon edge, rather than only its vertices; also handles endpoints inside a green.
 function ringDistance(p,r){if(pip(p,r))return 0;const k=111320*Math.cos(rad(p[0])),q=a=>[(a[1]-p[1])*k,(a[0]-p[0])*110574];let d=Infinity;for(let i=0;i<r.length-1;i++){const a=q(r[i]),b=q(r[i+1]),x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,-(a[0]*x+a[1]*y)/(x*x+y*y||1)));d=Math.min(d,Math.hypot(a[0]+t*x,a[1]+t*y))}return d}
+function measuredCarry(shots,club){
+ return shots.filter(s=>s.club===club&&Number.isFinite(s.carryMetres)&&s.carryMetres>0&&s.carryMetres<=650)
+  .map(s=>s.carryMetres).sort((a,b)=>a-b);
+}
+function observedClearance(carries,metres){
+ if(carries.length<15||!Number.isFinite(metres)||metres<0)return null;
+ const cleared=carries.filter(d=>d>metres).length;
+ return {cleared,sample:carries.length,percent:Math.round(100*cleared/carries.length)};
+}
+function hazardAlongTarget(origin,target,ring){
+ const dx=target[0]-origin[0],dy=target[1]-origin[1];
+ const total=hav(origin,target);
+ if(!Number.isFinite(total)||total<1||!Array.isArray(ring)||ring.length<4)return null;
+ const cuts=[0,1];
+ for(let i=0;i<ring.length;i++){
+  const a=ring[i],b=ring[(i+1)%ring.length];
+  const ex=b[0]-a[0],ey=b[1]-a[1],det=dx*ey-dy*ex;
+  if(Math.abs(det)<1e-16)continue;
+  const rx=a[0]-origin[0],ry=a[1]-origin[1];
+  const t=(rx*ey-ry*ex)/det,u=(rx*dy-ry*dx)/det;
+  if(t>0&&t<1&&u>=0&&u<=1)cuts.push(t);
+ }
+ cuts.sort((a,b)=>a-b);
+ const at=t=>[origin[0]+dx*t,origin[1]+dy*t];
+ let first=null,last=null;
+ for(let i=1;i<cuts.length;i++){
+  const entry=cuts[i-1],exit=cuts[i];
+  if(exit-entry<1e-8||!pip(at((entry+exit)/2),ring))continue;
+  first??=entry;
+  last=exit;
+ }
+ if(first===null)return null;
+ return {enter:hav(origin,at(first)),clear:last===1?null:hav(origin,at(last))};
+}
 // ---- OSM geometry (conservative) ----
 const isClosed=g=>!!g&&g.length>=4&&g[0][0]==g[g.length-1][0]&&g[0][1]==g[g.length-1][1];
 function ringOf(e){if(e.type=='way'&&e.geometry&&e.geometry.length>3)return e.geometry.map(p=>[p.lat,p.lon]);
@@ -37,18 +71,19 @@ const touches=(pts,ring,closed)=>pts.some(p=>pip(p,ring))||crosses(pts,ring,clos
 function buildGeo(el,c,opt){const R=(opt&&opt.radius)||900,notes=[];
  const courses=el.filter(e=>e.tags&&e.tags.leisure=='golf_course').map(e=>({id:e.type+'/'+e.id,ring:ringOf(e)})).filter(x=>isClosed(x.ring));
  const own=courses.find(x=>x.id==c.osm)||null,others=courses.filter(x=>x!==own),hasC=c.lat!=null&&c.lng!=null;
+ const ownRings=opt?.boundaryRings?.length?opt.boundaryRings:own?[own.ring]:[];
  if(!own&&c.osm&&el.some(e=>e.type+'/'+e.id==c.osm))notes.push('own boundary is a multi-part relation and was not used');
  if(!own&&!others.length)notes.push('no boundaries available: only features near the course centre were considered');
  let excluded=0;
- const okF=(pts,closed)=>{if(others.some(o=>touches(pts,o.ring,closed)))return false;
-  if(own)return within(pts,own.ring,closed);if(!hasC)return false;const d=closed?dens(pts.concat([pts[0]])):dens(pts);return d.every(p=>hav(p,[c.lat,c.lng])<=R)};
- const acc=(pts,closed)=>{const k=okF(pts,closed);if(!k)excluded++;return k};
- const ways=el.filter(e=>e.type=='way'&&e.geometry&&e.geometry.length>1&&e.tags).map(e=>({t:e.tags,g:e.geometry.map(p=>[p.lat,p.lon])}));
+ const okF=(pts,closed,allowBoundaryCrossing)=>{if(others.some(o=>touches(pts,o.ring,closed)))return false;
+  if(ownRings.length)return ownRings.some(ring=>within(pts,ring,closed))||allowBoundaryCrossing===true;if(!hasC)return false;const d=closed?dens(pts.concat([pts[0]])):dens(pts);return d.every(p=>hav(p,[c.lat,c.lng])<=R)};
+ const acc=(pts,closed,allowBoundaryCrossing)=>{const k=okF(pts,closed,allowBoundaryCrossing);if(!k)excluded++;return k};
+ const ways=el.filter(e=>e.type=='way'&&e.geometry&&e.geometry.length>1&&e.tags).map(e=>({id:e.id,t:e.tags,g:e.geometry.map(p=>[p.lat,p.lon])}));
  const relationPolys=el.filter(e=>e.type==='relation'&&e.tags?.golf).map(e=>({t:e.tags,g:ringOf(e)})).filter(w=>isClosed(w.g));
  const poly=k=>[...ways,...relationPolys].filter(w=>w.t.golf==k&&isClosed(w.g)&&acc(w.g.slice(0,-1),true)).map(w=>w.g);
  const fairways=poly('fairway'),greens=poly('green'),tees=poly('tee');
  const hazards=[...poly('bunker').map(g=>({type:'bunker',name:'Bunker (OSM)',coords:g})),...['water_hazard','lateral_water_hazard'].flatMap(k=>poly(k).map(g=>({type:'water',name:'Water (OSM)',coords:g})))];
- const holeWays=ways.filter(w=>w.t.golf=='hole'&&!isClosed(w.g)&&acc(w.g,false)),byRef={},looseLines=[];
+ const holeWays=ways.filter(w=>w.t.golf=='hole'&&!isClosed(w.g)&&acc(w.g,false,opt?.reviewedBoundaryLines?.has(w.id))),byRef={},looseLines=[];
  holeWays.forEach(w=>{if(/^\d{1,2}$/.test(w.t.ref||'')&&+w.t.ref>=1)(byRef[+w.t.ref]=byRef[+w.t.ref]||[]).push(w);else looseLines.push(w.g)});
  Object.keys(byRef).forEach(n=>{if(byRef[n].length>1)byRef[n].forEach(w=>looseLines.push(w.g))});
  const gOK=greens.filter(p=>{const a=area(p);return a>=100&&a<=3000}),greenRef=new Map();for(const w of [...ways,...relationPolys])if(w.t.golf==='green'&&isClosed(w.g)&&/^\d{1,2}$/.test(w.t.ref||'')){const match=gOK.find(p=>JSON.stringify(p)===JSON.stringify(w.g));if(match)greenRef.set(match,+w.t.ref)}const nearA=(p,arr,m)=>arr.filter(q=>ringDistance(p,q)<=m);
@@ -57,7 +92,7 @@ function buildGeo(el,c,opt){const R=(opt&&opt.radius)||900,notes=[];
   const candidates=p=>nearA(p,gOK,40).filter(q=>!greenRef.has(q)||greenRef.get(q)===+n);const fwd=(candidates(e).length?1:0)+(nearA(s,tees,25).length?1:0),rv=(candidates(s).length?1:0)+(nearA(e,tees,25).length?1:0);
   let dir='assumed';if(rv>fwd){line=line.slice().reverse();dir='reversed';rev++}else if(fwd>rv)dir='confirmed';else if(fwd>0){dir='uncertain';unc++}else ass++;
   const ok=dir=='confirmed'||dir=='reversed';
-  const h={line,tee:ok?line[0]:null,par:+w.t.par||null,green:null,dir,lineUnverified:!ok,scope:own?'boundary':'proximity'};
+  const h={line,tee:ok?line[0]:null,par:+w.t.par||null,green:null,dir,lineUnverified:!ok,scope:ownRings.length?'boundary':'proximity'};
   if(ok){const cand=candidates(line[line.length-1]),tagged=cand.filter(q=>greenRef.get(q)===+n);const chosen=tagged.length===1?tagged[0]:cand.length===1?cand[0]:null;if(chosen){h.green=gEnds(line[0],chosen);h.greenEvidence=tagged.length===1?'numbered green ref + endpoint proximity':'unique endpoint proximity';ng++}else h.greenEvidence=cand.length?'multiple candidate greens':'no plausible green within 40 m'}else h.greenEvidence='line direction unresolved';
   holes[n]=h});
  // Resolve a proximity tie only when a single compatible polygon contains the
@@ -80,9 +115,9 @@ function buildGeo(el,c,opt){const R=(opt&&opt.radius)||900,notes=[];
   h.greenEvidence='unique unclaimed endpoint containment';
   ng++;
  }
- const nh=Object.keys(holes).length,status=nh>=18&&ng>=18&&own&&!unc&&!ass?'A':(nh||greens.length||hazards.length||fairways.length)?'B':'D';
+ const nh=Object.keys(holes).length,status=nh>=18&&ng>=18&&ownRings.length&&!unc&&!ass?'A':(nh||greens.length||hazards.length||fairways.length)?'B':'D';
  const pars=Array.from({length:18},(_,i)=>holes[i+1]&&holes[i+1].par);
- return{geo:{holes,hazards,fairways,greens,tees,looseLines,boundary:own?[own.ring]:[],hasBoundary:!!own,stats:{scope:own?'boundary':'proximity',excluded,amb,rev,unc,ass,notes},src:'OpenStreetMap (ODbL), conservative derivation by Fairway AI',date:new Date().toISOString().slice(0,10),verified:false},status,nh,ng,amb,rev,unc,ass,excluded,notes,par:pars.every(Boolean)?pars:null};
+ return{geo:{holes,hazards,fairways,greens,tees,looseLines,boundary:ownRings,hasBoundary:ownRings.length>0,stats:{scope:ownRings.length?'boundary':'proximity',excluded,amb,rev,unc,ass,notes},src:'OpenStreetMap (ODbL), conservative derivation by Fairway AI',date:new Date().toISOString().slice(0,10),verified:false},status,nh,ng,amb,rev,unc,ass,excluded,notes,par:pars.every(Boolean)?pars:null};
 }
 
 // ---- GPS survey (stored separately from OSM/GolfCore data so refreshes can never overwrite it) ----
@@ -117,7 +152,7 @@ function cardFor(L,ti){const tees=L.tees||[],ref=ti>=tees.length,T=ref?null:tees
  const g=(f,i)=>{const h=src.find(x=>x.position==i+1);return h&&h[f]!=null?h[f]:null};
  const pos=[...(L.holes||[]),...(T&&T.holes||[])].map(h=>h.position).filter(Boolean),nHoles=pos.length?Math.max(...pos):18;
  return{label:ref?'Reference card':T.name+(T.gender?' ('+T.gender+')':''),source:ref?'reference':'tee',gender:T?T.gender||null:null,
-  par:Array.from({length:18},(_,i)=>g('par',i)),si:Array.from({length:18},(_,i)=>g('stroke_index',i)),yards:Array.from({length:18},(_,i)=>yd2m(g('yards',i))),nHoles:Math.min(18,nHoles)}}
+  par:Array.from({length:18},(_,i)=>g('par',i)),si:Array.from({length:18},(_,i)=>g('stroke_index',i)),yards:Array.from({length:18},(_,i)=>g('metres',i)??yd2m(g('yards',i))),nHoles:Math.min(18,nHoles)}}
 
 // ---- Scoring. A hole whose par is unknown (null) never contributes to score-to-par, Stableford points, par totals or birdie/par/bogey counts. ----
 const relLabel=d=>d<=-3?'Albatross':d==-2?'Eagle':d==-1?'Birdie':d==0?'Par':d==1?'Bogey':d==2?'Double bogey':'Triple+';
@@ -214,4 +249,4 @@ function nextTeeCandidate(geometry,current,position,accuracy){
  }
  return current+1;
 }
-if(typeof module!=='undefined')module.exports={allocateStablefordStrokes,nextTeeCandidate,KLOOF_OSM,courseQuery,validateOsmPack,ringDistance,pathLen,validateHole,hungarian,assignHoles,continuity,axisEnds,proposeHoles,coverageTier,normProv,buildReviewed,relLabel,holeResult,scoreRound,cardFor,segX,crosses,within,touches,rad,hav,cen,pcen,pip,area,dens,gEnds,buildGeo,normName,sameCourse,classify,mergeGC,yd2m,POOR,REFUSE,svCheck,bestFix,svSet,svApply,gcRequest,GcErr};
+if(typeof module!=='undefined')module.exports={measuredCarry,observedClearance,hazardAlongTarget,allocateStablefordStrokes,nextTeeCandidate,KLOOF_OSM,courseQuery,validateOsmPack,ringDistance,pathLen,validateHole,hungarian,assignHoles,continuity,axisEnds,proposeHoles,coverageTier,normProv,buildReviewed,relLabel,holeResult,scoreRound,cardFor,segX,crosses,within,touches,rad,hav,cen,pcen,pip,area,dens,gEnds,buildGeo,normName,sameCourse,classify,mergeGC,yd2m,POOR,REFUSE,svCheck,bestFix,svSet,svApply,gcRequest,GcErr};
