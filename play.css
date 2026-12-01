@@ -60,3 +60,34 @@
   .premium-play .artfooter { gap: 4px; }
   .premium-play .artfooter .b { padding-inline: 7px; }
 }
+
+.premium-play .expanded-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #0b130e;
+  border-radius: 0;
+}
+.expanded-stage #mapslot { width: min(100%, 780px); }
+.expanded-stage .holeart svg { max-height: 100dvh; }
+.expanded-stage .arttools { top: max(12px, env(safe-area-inset-top)); right: 12px; }
+.expanded-map-active { overflow: hidden; }
+.auto-advance { display: inline-flex; gap: 8px; align-items: center; margin: 10px 0; }
+.auto-advance input { width: auto; }
+
+/* Keep full-map controls aligned with the illustrated stage on wide screens. */
+.premium-play .expanded-stage {
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.expanded-stage .arttools {
+  right: max(12px, calc((100% - 780px) / 2 + 12px));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+  overflow-y: auto;
+}
+.expanded-stage .holeart svg {
+  height: 100dvh;
+}

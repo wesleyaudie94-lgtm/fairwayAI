@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fairway AI</title><link rel="stylesheet" href="vendor/maplibre-gl.css"><script src="vendor/maplibre-gl.js"></script><script src="golf-core.js?v=4.1.0-green-recovery"></script><script src="hole-view.js?v=4.1.0"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#090D0B">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fairway AI</title><link rel="stylesheet" href="vendor/maplibre-gl.css"><script src="vendor/maplibre-gl.js"></script><script src="golf-core.js?v=4.2.0"></script><script src="hole-view.js?v=4.2.0"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#090D0B">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 :root,[data-theme=dark]{--bg:#090D0B;--card:#141A16;--pn:#1C241F;--tx:#FFFFFF;--mu:#A5AEA7;--gr:#B7FF00;--go:#B7FF00;--on:#090D0B;--ln:#27312B;--sh:0 4px 16px rgba(0,0,0,.45);color-scheme:dark}
@@ -44,7 +44,7 @@ nav{box-shadow:0 -4px 16px rgba(0,0,0,.2)}nav button{display:flex;flex-direction
 /* V4 playing surface: full-height course-first design */
 nav{z-index:100}.golfcard{padding:10px;border:0;background:#090e0b;box-shadow:none;margin:0 -6px 12px;border-radius:16px}.golfcard .golfhead{padding:7px 2px}.golfhead strong{font-size:1.12rem}.golfhead small{font-size:.8rem}.holebar button{width:40px;height:40px;background:linear-gradient(155deg,#26312a,#0d1510);border-color:#465447}.holebar button.active{background:linear-gradient(135deg,#d8ff88,#9ce23a);box-shadow:0 0 16px #9ce23a40}.holemeta{font-size:.78rem;font-weight:650;letter-spacing:.11em}.mapmodes{margin:5px 0 8px!important}.mapmodes button{font-size:.76rem}.distance-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}.distance-strip>div{background:linear-gradient(145deg,#26382a,#111b14);border:1px solid #455845;border-radius:13px;text-align:center;padding:9px 2px;box-shadow:0 3px 12px #0005}.distance-strip small{display:block;color:#d1dace;text-transform:uppercase;letter-spacing:.12em;font-size:9px}.distance-strip strong{display:block;color:#d7f6ad;font-size:clamp(1.25rem,5.2vw,2rem);font-variant-numeric:tabular-nums;line-height:1.25}.holeart{background:#183322;border-radius:17px;max-width:none;border:1px solid #4c6141}.holeart svg{width:100%;height:auto;min-height:0;max-height:none;display:block}.artstage{max-width:520px;margin:auto}.arttools{width:63px;right:9px;top:12px;gap:9px}.arttools button{background:linear-gradient(135deg,#26382bd9,#07130de8);border:1px solid #91a47c80;box-shadow:0 3px 9px #0008,inset 0 1px 1px #ffffff20;padding:11px 4px;font-size:9px;letter-spacing:.06em}.arttools button span{display:block;font-size:22px;color:#c6ee72;line-height:1.2;margin-bottom:4px}.art-credit{position:absolute;bottom:4px;left:7px;font-size:8px;color:#e4e9db;background:#08120b9c;border-radius:4px;padding:3px 5px;pointer-events:none}.artfooter{max-width:520px;margin:8px auto;background:linear-gradient(145deg,#26382a,#0d1610);border:1px solid #485948;border-radius:17px;padding:9px;gap:7px;box-shadow:0 5px 15px #0007}.artfooter .b:not(.o){flex:1;background:#18261a;color:#d4f99f;border:1px solid #c6ee72;border-radius:99px;box-shadow:inset 0 0 15px #a9e52a18}.artfooter .b.o{min-width:44px;border-radius:50%;background:#233027}.golfcard #gpsbox .tiles{display:none}.golfcard .mu{color:#bac7b9}.golfcard .empty{right:84px}.golfcard #gpsbox{padding:2px 4px}.golfcard #mapw{max-width:520px;margin:auto}@media(min-width:650px){.golfcard{max-width:590px;margin:0 auto 14px}.distance-strip{max-width:520px;margin:0 auto 8px}.golfcard .holeart svg{max-height:740px}}
 .golfcard .golfhead{padding:2px 4px}.golfcard .golfhead .r button{min-height:36px;padding:4px 12px}.golfcard .mapmodes button{padding:6px 4px}.golfcard .holebar{padding:3px 0 5px}.holebar button{height:34px;width:34px}.golfcard .holemeta{margin:1px 0 7px}.distance-strip>div{padding:5px 2px}.golfcard .artfooter{margin:6px auto;padding:6px}.golfcard .artfooter .b{min-height:42px}.golfcard .artfooter .b.o{min-width:42px;padding:4px}.golfcard .arttools{width:60px}.golfcard .arttools button{padding:8px 2px}.golfcard .arttools button span{font-size:19px}.golfcard .holeart svg{height:auto;max-height:none}.golfcard .artstage{min-height:0}.golfcard .art-credit{font-size:7px}.golfcard .mu{font-size:.79rem}@media(max-width:500px){body{padding-bottom:72px}main{padding:8px}.topbar{padding:0 2px 7px}.tt button{min-height:32px;padding:4px 12px}.golfcard{margin:0 0 10px;padding:5px}nav button{padding:7px 1px;font-size:.63rem}nav button i{font-size:1rem}}
-</style><link rel="stylesheet" href="play.css?v=4.1.0"></head><body><main id="app"></main>
+</style><link rel="stylesheet" href="play.css?v=4.2.0"></head><body><main id="app"></main>
 <nav id="nav"></nav>
 <script>
 const PAR=[4,3,4,3,5,3,5,4,4,4,3,4,4,4,4,4,5,3];
@@ -62,7 +62,26 @@ let tab="home",hole=0,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 // ---- core logic (UI independent) ----
 const sum=a=>a.reduce((x,y)=>x+y,0);
-function tot(r,from=0,to=18){return scoreRound(r.h.slice(from,to),PAR.slice(from,to))}
+function roundAllowances(r){
+ if(r.fmt!=='stb')return null;
+ return allocateStablefordStrokes(r.playingHandicap,SI.slice(0,r.h.length));
+}
+function tot(r,from=0,to=18){
+ const allowances=roundAllowances(r);
+ return scoreRound(r.h.slice(from,to),PAR.slice(from,to),allowances?.slice(from,to));
+}
+function setPlayingHandicap(value){
+ const number=value.trim()===''?null:Number(value);
+ if(number!==null&&(!Number.isInteger(number)||Math.abs(number)>108)){alert('Enter a whole-number Playing Handicap between -108 and 108.');return}
+ S.round.playingHandicap=number;save();draw();
+}
+function stablefordCard(r){
+ if(r.fmt!=='stb')return '';
+ const validIndexes=!!allocateStablefordStrokes(0,SI.slice(0,r.h.length));
+ if(!validIndexes)return '<p class="mu">Gross Stableford. This layout needs a complete stroke-index card for net scoring.</p>';
+ const allowance=roundAllowances(r);
+ return `<div class="c"><label for="playing-handicap">Playing Handicap for this round</label><input id="playing-handicap" type="number" step="1" min="-108" max="108" value="${r.playingHandicap??''}" onchange="setPlayingHandicap(this.value)" placeholder="Blank for gross scoring"><p class="mu">${allowance?'Net Stableford is active.':'Enter the Playing Handicap for these tees and format to enable net scoring.'} Use a negative number for a plus handicap.</p></div>`;
+}
 const relTxt=t=>{const k=t.nk==null?t.n:t.nk;return k?((t.rel>=0?'+':'')+t.rel+(t.unk?' on '+k+' known-par hole'+(k>1?'s':''):'')):'to par unknown'};
 // Effective distance: wind as vector relative to shot; elevation separate; no altitude/air-density double counting.
 function effDist(d,o){const a=o.windDir*Math.PI/180,head=o.wind*Math.cos(a),cross=o.wind*Math.sin(a);
@@ -84,13 +103,36 @@ function dists(){const g=holeGeo()||{};if(!localGolfFix())return null;const q=k=
  const haz=(g.hazards||[]).map(z=>({name:z.name||z.type,type:z.type,d:ringDistance(G.pos,z.coords)})).filter(z=>z.d<=250).sort((a,b)=>a.d-b.d).slice(0,8);
  return{front:q('front'),mid:q('mid'),back:q('back'),tgt:G.tgt&&G.th===hole?hav(G.pos,G.tgt):null,haz,okGreen:!!g.green}}
 function gpsStop(){G.buf=[];if(G.id!=null&&navigator.geolocation)navigator.geolocation.clearWatch(G.id);G.id=null;G.pos=null;G.acc=null;G.ts=0}
+let teeCandidate=null;
+function advanceAtNextTee(){
+ if(tab!=='play'||!S.autoAdvance||!S.round?.h[hole]?.s||hole+1>=roundLength()||shotStart||artGreen||!localGolfFix()){
+  teeCandidate=null;return false;
+ }
+ const next=nextTeeCandidate(courseGeo(S.cid),hole+1,G.pos,G.acc);
+ if(!next){teeCandidate=null;return false}
+ if(!teeCandidate||teeCandidate.next!==next||teeCandidate.course!==S.cid){
+  teeCandidate={next,course:S.cid,time:G.ts};return false;
+ }
+ if(G.ts-teeCandidate.time<2000)return false;
+ hole=next-1;teeCandidate=null;G.tgt=null;G.th=-1;artZoom=1;artGreen=false;
+ draw();return true;
+}
 function gpsStart(){gpsStop();G.pos=null;G.acc=null;if(!navigator.geolocation){G.st='err';G.msg='Location is not available in this browser.';return draw()}
  try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(p=>{G.perm=p.state;p.onchange=()=>{G.perm=p.state}})}catch(e){}
  G.st='wait';draw();
- G.id=navigator.geolocation.watchPosition(p=>{G.pos=[p.coords.latitude,p.coords.longitude];G.acc=p.coords.accuracy;G.ts=p.timestamp||Date.now();(G.buf=G.buf||[]).push({p:G.pos.slice(),acc:G.acc,t:G.ts});if(G.buf.length>12)G.buf.shift();G.st=G.acc<=20?'good':G.acc<=50?'fair':'poor';mapRefresh()},e=>{G.st='err';G.msg=e.code==1?'Location permission denied. Allow location for this site in Chrome (lock icon, Permissions), then press Retry.':e.code==2?'Position unavailable. Check that GPS is on, then retry.':'GPS timed out. Retry in the open.';draw()},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
+ G.id=navigator.geolocation.watchPosition(p=>{G.pos=[p.coords.latitude,p.coords.longitude];G.acc=p.coords.accuracy;G.ts=p.timestamp||Date.now();(G.buf=G.buf||[]).push({p:G.pos.slice(),acc:G.acc,t:G.ts});if(G.buf.length>12)G.buf.shift();G.st=G.acc<=20?'good':G.acc<=50?'fair':'poor';if(!advanceAtNextTee())mapRefresh()},e=>{G.st='err';G.msg=e.code==1?'Location permission denied. Allow location for this site in Chrome (lock icon, Permissions), then press Retry.':e.code==2?'Position unavailable. Check that GPS is on, then retry.':'GPS timed out. Retry in the open.';draw()},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
 function gpsOff(){gpsStop();G.pos=null;G.acc=null;G.st='idle';draw()}
 function distanceStrip(){const d=dists();return [['Front',d?.front],['Middle',d?.mid],['Back',d?.back]].map(([name,value])=>`<div><small>${name}</small><strong>${fm(value)}</strong></div>`).join('')}
-function artTools(){return `<button onclick='fitGolf(false)'><span>⚑</span>FIT HOLE</button><button onclick='fitGolf(true)'><span>◎</span>MY GPS</button><button onclick='greenFocus()'><span>◉</span>GREEN MAP</button><button onclick='G.tgt=null;mapRefresh()'><span>×</span>CLEAR TARGET</button>`}
+let expandedMap=false;
+function toggleExpandedMap(){
+ expandedMap=!expandedMap;
+ const stage=$('mapslot')?.parentElement;
+ if(!stage)return;
+ stage.classList.toggle('expanded-stage',expandedMap);
+ document.body.classList.toggle('expanded-map-active',expandedMap);
+ if(viewMode()==='hole'){renderHole();$('arttools').innerHTML=artTools()}else M?.resize();
+}
+function artTools(){return `<button onclick='fitGolf(false)'><span>⚑</span>FIT HOLE</button><button onclick='fitGolf(true)'><span>◎</span>MY GPS</button><button onclick='greenFocus()'><span>◉</span>GREEN MAP</button><button onclick='G.tgt=null;mapRefresh()'><span>×</span>CLEAR TARGET</button><button aria-label="Toggle full-screen map" onclick="toggleExpandedMap()"><span>&#x26F6;</span>${expandedMap?"EXIT MAP":"FULL MAP"}</button>`}
 function greenFocus(){const g=holeGeo();if(!g?.green?.mid){alert('No mapped green for this hole.');return}if(viewMode()!=='hole'){setView('hole')}artCentre=false;artGreen=true;artZoom=1;renderHole()}
 function addStroke(n){if(!S.round)return;const h=S.round.h[hole];S.round.hist.push([hole,JSON.stringify(h)]);h.s=Math.max(0,h.s+n);save();draw()}
 function mapRefresh(){if(tab!='play'||!$('gpsbox'))return;$('gpsbox').innerHTML=gpsBox();if($('arttools'))$('arttools').innerHTML=artTools();if($('distance-strip'))$('distance-strip').innerHTML=distanceStrip();if(viewMode()==='hole')renderHole();else upd()}
@@ -99,7 +141,7 @@ function gpsBox(){const d=dists(),lab={idle:'GPS not started',wait:'Waiting for 
  (G.pos&&!localGolfFix()?`<p class='mu'>GPS is outside this course's playing area or the fix is stale. Live playing distances are hidden. You can still inspect the hole.</p>`:'')+(d?`<div class='g tiles'>${d.okGreen?`<div>Front<div class='big'>${fm(d.front)}</div></div><div>Middle of green<div class='big'>${fm(d.mid)}</div></div><div>Back<div class='big'>${fm(d.back)}</div></div>`:''}</div>${d.tgt!=null?`<p class='mu'>Target <b>${fm(d.tgt)}</b></p>`:''}`+(d.okGreen?`<p class='mu'>Check GPS and mapped green accuracy.</p>`:`<p class='mu'>No reliable green coordinates for this hole, so front, middle and back are not shown.</p>`)+(d.haz.length?`<div class='tw'><table>${d.haz.map(z=>`<tr><td>${esc(z.name)}</td><td><b>${Math.round(z.d)} m</b></td></tr>`).join('')}</table></div><p class='mu'>Mapped hazards within 250 m. They are not tied to a hole.</p>`:''):'')}
 let shotStart=null;
 let M=null,MW=null,artZoom=1,artCentre=false,artProjection=null,artAnchor=null,artGreen=false;
-const BUILD='4.1.0';
+const BUILD='4.2.0';
 if(!S.playDesignVersion){S.mapView='hole';S.playDesignVersion='4';save()}
 const viewMode=()=>S.mapView==='satellite'?'satellite':S.mapView==='map'?'map':'hole';
 function setView(v){if(v===viewMode())return;if(M){M.remove();M=null;MW=null}S.mapView=v;G.fk=null;G.pf=0;artZoom=1;artCentre=false;artGreen=false;save();draw()}
@@ -117,7 +159,7 @@ function renderHole(){const slot=$('mapslot');if(!slot)return;const g=holeGeo()|
  const xy=p=>proj.point(p).map(x=>x.toFixed(2)).join(','),poly=(ps,fill,stroke,opacity=1)=>{if(!ps||ps.length<3)return '';const pts=ps.filter(V.valid).map(xy).join(' ');return `<g opacity="${opacity}"><polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round" filter="url(#edgeShadow)"/><polygon points="${pts}" fill="url(#grain)" opacity=".5" stroke="none"/></g>`},path=(ps,col,dash)=>ps.length>=2?`<polyline points="${ps.map(xy).join(' ')}" fill="none" stroke="${col}" stroke-width="1.8" stroke-dasharray="${dash}" stroke-linecap="round"/>`:'',dot=(p,r,fill,stroke)=>{if(!V.valid(p))return '';const[x,y]=proj.point(p);return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`};
  const nearby=ps=>(has||overview.length)&&ps.some(p=>{const[x,y]=proj.point(p);return x>=-180&&x<=540&&y>=-180&&y<=800});
  const centrelineSamples=line.length>1?dens(line):line;
- let body='';if(b&&(has||overview.length)){for(const p of b.boundary||[])body+=poly(p,'url(#rough)','#314b22');for(const p of b.fairways||[])if(nearby(p))body+=poly(p,'url(#mown)','#486c29',!has||centrelineSamples.some(point=>pip(point,p))?1:.48);for(const p of b.tees||[])if(nearby(p))body+=poly(p,'url(#teeFill)','#49692c');for(const z of b.hazards||[])if(nearby(z.coords))body+=poly(z.coords,z.type==='water'?'url(#water)':'url(#sand)',z.type==='water'?'#244a3d':'#ac9b70');for(const p of b.greens||[])if(nearby(p))body+=poly(p,'url(#greenfill)','#526d2e',!has||mid&&pip(mid,p)?1:.62)}
+ let body='';if(b&&(has||overview.length)){for(const p of b.boundary||[])body+=poly(p,'url(#rough)','#314b22');for(const p of b.rough||[])if(nearby(p))body+=poly(p,'url(#rough)','#49622a');for(const p of b.woodland||[])if(nearby(p))body+=poly(p,'url(#canopy)','#213b22',.95);for(const p of b.cartPaths||[])if(nearby(p))body+=path(p,'#bdb292','');for(const p of b.fairways||[])if(nearby(p))body+=poly(p,'url(#mown)','#486c29',!has||centrelineSamples.some(point=>pip(point,p))?1:.29);for(const p of b.tees||[])if(nearby(p))body+=poly(p,'url(#teeFill)','#49692c');for(const z of b.hazards||[])if(nearby(z.coords))body+=poly(z.coords,z.type==='water'?'url(#water)':'url(#sand)',z.type==='water'?'#244a3d':'#ac9b70');for(const p of b.greens||[])if(nearby(p))body+=poly(p,'url(#greenfill)','#526d2e',!has||mid&&pip(mid,p)?1:.38)}
  else if(has){body+=poly(g.fairway,'url(#mown)','#486c29');for(const z of g.hazards||[])body+=poly(z.coords,z.type==='water'?'url(#water)':'url(#sand)','#ffffff55')}
  if(G.tgt&&G.th===hole&&localGolfFix()&&mid)body+=path([G.tgt,mid],'#f4f9dd','4 8');else body+=path(line,g.tee&&g.green?'#f4f9dd':'#a4aaa3','4 8');body+=dot(g.tee,5,'#a4c77b','#fff');if(V.valid(mid)){const[x,y]=proj.point(mid);body+=`<path d="M${x} ${y}v-22l15 5-15 5" stroke="white" stroke-width="2" fill="#f6d373"/>`;body+=dot(mid,3,'#fff','#173e2c')}
  if(localGolfFix()){const[x,y]=proj.point(G.pos);if(G.acc)body+=`<circle cx="${x}" cy="${y}" r="${G.acc*proj.scale}" fill="#42a5ff25" stroke="#70bfff70"/>`;if(x<0||x>360||y<0||y>H)body+=`<text x="180" y="${H-20}" text-anchor="middle" fill="white" font-size="12">GPS outside view · Centre on me</text>`;body+=dot(G.pos,7,'#39a7ff','#fff')}
@@ -126,11 +168,11 @@ function renderHole(){const slot=$('mapslot');if(!slot)return;const g=holeGeo()|
  <filter id="edgeShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#081209" flood-opacity=".8"/></filter>
  <radialGradient id="rough" cx="40%" cy="40%" r="75%"><stop stop-color="#557630"/><stop offset=".55" stop-color="#344f20"/><stop offset="1" stop-color="#142c19"/></radialGradient>
  <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9dbb49"/><stop offset=".5" stop-color="#729d36"/><stop offset="1" stop-color="#426b2b"/></linearGradient>
- <pattern id="mown" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><rect width="28" height="28" fill="#8bac43"/><rect width="14" height="28" fill="#688c32"/><rect width="28" height="28" fill="url(#grass)" opacity=".32"/></pattern>
- <pattern id="grain" width="160" height="160" patternUnits="userSpaceOnUse"><image href="assets/turf-grain.png" width="160" height="160"/></pattern>
- <radialGradient id="greenfill" cx="35%" cy="30%" r="75%"><stop stop-color="#c2df69"/><stop offset=".7" stop-color="#87b748"/><stop offset="1" stop-color="#65913b"/></radialGradient>
+ <pattern id="mown" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><rect width="28" height="28" fill="#8bac43"/><rect width="14" height="28" fill="#638833"/><path d="M14 0v28" stroke="#a1bf62" stroke-opacity=".42" stroke-width=".7"/><rect width="28" height="28" fill="url(#grass)" opacity=".32"/></pattern>
+ <pattern id="grain" width="64" height="64" patternUnits="userSpaceOnUse"><image href="assets/turf-grain.png" width="64" height="64"/></pattern>
+ <pattern id="canopy" width="24" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(13)"><rect width="24" height="19" fill="#19351d"/><ellipse cx="7" cy="5" rx="7" ry="5" fill="#314f27"/><ellipse cx="16" cy="13" rx="8" ry="5" fill="#294823"/><ellipse cx="18" cy="4" rx="5" ry="3" fill="#3f5c2c"/></pattern><radialGradient id="greenfill" cx="35%" cy="30%" r="75%"><stop stop-color="#c2df69"/><stop offset=".7" stop-color="#87b748"/><stop offset="1" stop-color="#65913b"/></radialGradient>
  <linearGradient id="teeFill" x2="1" y2="1"><stop stop-color="#a7ce62"/><stop offset="1" stop-color="#6b943e"/></linearGradient>
- <linearGradient id="sand" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff5cf"/><stop offset=".42" stop-color="#e5d6ad"/><stop offset=".85" stop-color="#c0a77a"/><stop offset="1" stop-color="#9d855f"/></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#96815e"/><stop offset=".15" stop-color="#cbb68d"/><stop offset=".5" stop-color="#eadcb6"/><stop offset=".87" stop-color="#decda4"/><stop offset="1" stop-color="#b7a17b"/></linearGradient>
  <linearGradient id="water" x2="1" y2="1"><stop stop-color="#377b91"/><stop offset=".5" stop-color="#204c60"/><stop offset="1" stop-color="#112e3f"/></linearGradient>
  <radialGradient id="vignette"><stop offset=".55" stop-color="#08140c" stop-opacity="0"/><stop offset="1" stop-color="#08140c" stop-opacity=".36"/></radialGradient></defs>
  <rect width="360" height="${H}" fill="url(#rough)"/><rect width="360" height="${H}" fill="url(#grain)" opacity=".65"/>${body}<rect width="360" height="${H}" fill="url(#vignette)" pointer-events="none"/></svg>${empty}<span class="art-credit">Illustrated • © OpenStreetMap contributors</span></div>`;
@@ -162,7 +204,7 @@ function upd(){if(!M||MS.load!='ok')return;const f=feats(),gr=getComputedStyle(d
  if(key!=G.fk){const pts=h&&h.line||(b&&b.boundary[0])||null;if(pts){const bb=new maplibregl.LngLatBounds();pts.forEach(p=>bb.extend([p[1],p[0]]));M.fitBounds(bb,{padding:40,maxZoom:18,duration:0});G.fk=key}else if(c&&c.lat!=null){M.jumpTo({center:[c.lng,c.lat],zoom:14});G.fk=key}}
  if(localGolfFix()&&G.follow)M.easeTo({center:[G.pos[1],G.pos[0]],duration:300});else if(localGolfFix()&&!G.pf){M.jumpTo({center:[G.pos[1],G.pos[0]],zoom:16});G.pf=1}}
 function drawMap(){const s=$('mapslot');if(!s)return;if(viewMode()==='hole'){renderHole();return}if(viewMode()==='satellite'&&!aerialConfig()){s.innerHTML='<div class="warn">Satellite imagery is not configured. Add a licensed source in Settings. <button class="b o s" onclick="go(\'set\')">Settings</button></div>';return}initMap();if(!M){s.innerHTML=`<div class='warn'>Map unavailable: ${esc(window.maplibregl?MS.load:'MapLibre library did not load')}</div>`;return}s.appendChild(MW);M.resize();upd()}
-function mapCard(){const g=holeGeo(),c=curC(),b=courseGeo(S.cid);return `<div class='c golfcard premium-play'><div class='golfhead'><div><small>${esc(c?c.name:'Golf course')}</small><strong>Hole ${hole+1} · Par ${PAR[hole]??'?'}</strong></div><div class='r'><button class='b o s' aria-label='Previous hole' onclick='hole=Math.max(0,hole-1);draw()'>‹</button><button class='b o s' aria-label='Next hole' onclick='hole=Math.min(roundLength()-1,hole+1);draw()'>›</button></div></div><div class='mapmodes'>${[['hole','Illustrated'],['satellite','Satellite'],['map','Street map']].map(([v,l])=>`<button class='${viewMode()===v?'on':''}' onclick='setView("${v}")'>${l}</button>`).join('')}</div><div class='holebar'>${Array.from({length:5},(_,i)=>Math.min(roundLength()-5,Math.max(0,hole-2))+i).map(i=>`<button class='${i===hole?'active':''}' onclick='hole=${i};draw()'>${i+1}</button>`).join('')}</div><p class='holemeta'>PAR ${PAR[hole]??'–'} · ${TEES[S.round?.tee]?.[hole]??'–'} M · SI ${SI[hole]??'–'}</p><div id='distance-strip' class='distance-strip'>${distanceStrip()}</div><div class='artstage'><div id='mapslot'></div><div id='arttools' class='arttools'>${artTools()}</div></div><div class='artfooter'><div class='shot-count'><b>${S.round?.h?.[hole]?.s||0}</b><small>SHOTS</small></div><button class='b s' onclick='go(&quot;caddie&quot;)'>✦ AI Strategy</button><button aria-label='Remove stroke' class='b o s' onclick='addStroke(-1)'>−</button><button aria-label='Add stroke' class='b o s' onclick='addStroke(1)'>+</button></div><div class='play-quick'><button class='b gps-action' onclick='gpsStart()'>${G.st==='err'?'Retry GPS':'Start GPS'}</button><button class='b o' onclick='go(&quot;bag&quot;)'>Club distances</button><button class='b o' onclick='trackGpsShot()'></button></div><div id='gpsbox'>${gpsBox()}</div>
+function mapCard(){const g=holeGeo(),c=curC(),b=courseGeo(S.cid);return `<div class='c golfcard premium-play'><div class='golfhead'><div><small>${esc(c?c.name:'Golf course')}</small><strong>Hole ${hole+1} · Par ${PAR[hole]??'?'}</strong></div><div class='r'><button class='b o s' aria-label='Previous hole' onclick='hole=Math.max(0,hole-1);draw()'>‹</button><button class='b o s' aria-label='Next hole' onclick='hole=Math.min(roundLength()-1,hole+1);draw()'>›</button></div></div><div class='mapmodes'>${[['hole','Illustrated'],['satellite','Satellite'],['map','Street map']].map(([v,l])=>`<button class='${viewMode()===v?'on':''}' onclick='setView("${v}")'>${l}</button>`).join('')}</div><div class='holebar'>${Array.from({length:5},(_,i)=>Math.min(roundLength()-5,Math.max(0,hole-2))+i).map(i=>`<button class='${i===hole?'active':''}' onclick='hole=${i};draw()'>${i+1}</button>`).join('')}</div><p class='holemeta'>PAR ${PAR[hole]??'–'} · ${TEES[S.round?.tee]?.[hole]??'–'} M · SI ${SI[hole]??'–'}</p><div id='distance-strip' class='distance-strip'>${distanceStrip()}</div><div class='artstage ${expandedMap?"expanded-stage":""}'><div id='mapslot'></div><div id='arttools' class='arttools'>${artTools()}</div></div><div class='artfooter'><div class='shot-count'><b>${S.round?.h?.[hole]?.s||0}</b><small>SHOTS</small></div><button class='b s' onclick='go(&quot;caddie&quot;)'>✦ AI Strategy</button><button aria-label='Remove stroke' class='b o s' onclick='addStroke(-1)'>−</button><button aria-label='Add stroke' class='b o s' onclick='addStroke(1)'>+</button></div><div class='play-quick'><button class='b gps-action' onclick='gpsStart()'>${G.st==='err'?'Retry GPS':'Start GPS'}</button><button class='b o' onclick='go(&quot;bag&quot;)'>Club distances</button><button class='b o' onclick='trackGpsShot()'>${shotStart?.courseId===S.cid&&shotStart?.hole===hole?'Finish GPS shot':'Start GPS shot'}</button></div><label class='auto-advance'><input type='checkbox' ${S.autoAdvance?"checked":""} onchange='S.autoAdvance=this.checked;teeCandidate=null;save()'> Auto-advance at the next tee</label><div id='gpsbox'>${gpsBox()}</div>
  <p class='mu'>${viewMode()==='map'?'Basemap: OpenFreeMap · © OpenMapTiles. ':viewMode()==='satellite'?'Satellite: '+esc(aerialConfig()?.credit||'not configured')+'. ':''}Data © OpenStreetMap contributors. Nearby shapes may belong to other holes. Distances require actual coordinates.</p>
  ${g&&(g.line||g.green||g.tee)?'':`<div class='warn'>${b?'No usable mapped centreline for hole '+(hole+1)+' in OpenStreetMap.':'No hole geometry loaded for '+esc(c?c.name:'this course')+'.'} Distances to the green are not available. <button class='b o s' onclick='go(&quot;courses&quot;)'>Load hole map</button></div>`}
  ${g?.line&&!g.tee&&!g.green?`<div class='warn'>The mapped line for hole ${hole+1} is unverified: its direction could not be confirmed, so no tee or green is taken from it (shown dashed grey).</div>`:''}
@@ -310,7 +352,7 @@ async function gcDetail(id){const c=S.courses.find(x=>x.id==id);if(!c||!c.gc)ret
   CM=c.gcd.layouts.length?`${c.name}: ${c.gcd.layouts.length} layout(s). Choose layout and tee below. Gaps in the card stay empty.`:'GolfCore has no scorecard for this course.';if(S.cid==id)applyCourse()}
  catch(e){DG.gc={ok:false,t:Date.now(),msg:e.message};CM='Scorecard failed: '+e.message}save();draw()}
 function validateDerivedPack(pack,course){
- if(pack?.format!=='fairway-derived-course-pack-v1'||pack.osm!==course.osm)throw Error('Course pack identity mismatch');
+ if(pack?.format!=='fairway-derived-course-pack-v1'||(pack.layoutId?pack.layoutId!==course.id:!pack.osm||pack.osm!==course.osm))throw Error('Course pack identity mismatch');
  const b=pack.geometry, valid=FairwayView.valid;
  const line=(points,min)=>Array.isArray(points)&&points.length>=min&&points.every(valid);
  const ring=points=>line(points,4)&&points[0].every((value,i)=>value===points.at(-1)[i]);
@@ -327,7 +369,7 @@ const packRequests=new Map();
 async function loadBundledMapping(id){
  if(packRequests.has(id))return packRequests.get(id);
  const course=S.courses.find(c=>c.id===id);
- if(!course?.osm)return false;
+ if(!course)return false;
  const request=(async()=>{
   const pack=await readCoursePack(course);
   if(!pack)return false;
@@ -373,7 +415,7 @@ async function osmGeo(id,refresh=false){const c=S.courses.find(x=>x.id===id);if(
 function downloadJSON(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function mapExportGeometry(geometry){
  if(!geometry)return undefined;
- const fields=['holes','greens','fairways','hazards','tees','boundary','hasBoundary','looseLines','src','date','verified','stats'];
+ const fields=['holes','greens','fairways','hazards','tees','boundary','hasBoundary','looseLines','woodland','rough','cartPaths','src','date','verified','stats'];
  return Object.fromEntries(fields.filter(key=>Object.hasOwn(geometry,key)).map(key=>[key,geometry[key]]));
 }
 async function exportAllCourseMaps(button){
@@ -449,7 +491,7 @@ function reviewCard(){const ks=Object.keys(S.reviewed);return `<div class='c'><h
 // ---- views ----
 const T=[["home","Home"],["courses","Courses"],["play","Play"],["caddie","Caddie"],["bag","Bag"],["swing","Swing"],["stats","Stats"],["set","Settings"]];
 function nav(){$("nav").innerHTML=T.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="go('${t[0]}')"><i>${IC[t[0]]}</i>${t[1]}</button>`).join("")}
-function go(t){tab=t;draw();if(t==="courses"&&!approvedLibrary)loadApprovedLibrary().then(ok=>{if(ok&&tab===t)draw()});if(t==="play"||t==="courses"){const id=S.cid;loadBundledMapping(id).then(loaded=>{if(loaded&&tab===t&&S.cid===id)draw()})}}
+function go(t){if(t!=="play"){expandedMap=false;document.body.classList.remove("expanded-map-active")}tab=t;draw();if(t==="courses"&&!approvedLibrary)loadApprovedLibrary().then(ok=>{if(ok&&tab===t)draw()});if(t==="play"||t==="courses"){const id=S.cid;loadBundledMapping(id).then(loaded=>{if(loaded&&tab===t&&S.cid===id)draw()})}}
 const off=()=>navigator.onLine?"":'<div class="warn">Offline mode · previously saved course data and illustrated holes are available. Online map tiles and new course downloads require internet.</div>';
 function draw(){nav();const v={home,courses,play,caddie,bag,swing,stats,set}[tab];$("app").innerHTML=`<div class="topbar"><div class="brand">FAIRWAY<span>AI</span> <small style="font-size:9px;letter-spacing:.05em;color:var(--mu)">V${BUILD}</small></div>${tgl()}</div>`+off()+v();window.scrollTo(0,0);setTimeout(drawMap,0)}
 function onboard(){return `<h1>Welcome to Fairway AI</h1><div class="c"><span class="tag">Demo mode</span><p class="mu">Test build. Course data is preliminary, weather and GPS are not live, club distances are samples until you edit them.</p>
@@ -464,23 +506,23 @@ const roundLength=()=>S.round?.h?.length||Math.min(18,curC()?.holes||18);
 function newRound(){S.round={courseId:S.cid,tee:TEES[S.prof.tee]?S.prof.tee:Object.keys(TEES)[0],fmt:"stroke",h:PAR.slice(0,roundLength()).map(()=>({s:0,p:0,f:0,g:0,pen:0})),hist:[]};hole=0;save();go("play");gpsStart()}
 function play(){if(!S.prof)return onboard();const r=S.round;if(!r)return `<h1>Play Golf</h1><div class="c"><button class="b" onclick="newRound()">Start round</button></div>`+hist();
  const h=r.h[hole],f=tot(r,0,9),bk=tot(r,9,18),t=tot(r);
- return `${mapCard()}${parWarn()}<div class="r"><select onchange="S.round.tee=this.value;save();draw()">${Object.keys(TEES).map(k=>`<option ${k==r.tee?"selected":""}>${k}</option>`).join("")}</select><select onchange="S.round.fmt=this.value;save();draw()"><option value="stroke" ${r.fmt=="stroke"?"selected":""}>Stroke play</option><option value="stb" ${r.fmt=="stb"?"selected":""}>Stableford</option></select></div>
+ return `${mapCard()}${parWarn()}<div class="r"><select onchange="S.round.tee=this.value;save();draw()">${Object.keys(TEES).map(k=>`<option ${k==r.tee?"selected":""}>${k}</option>`).join("")}</select><select onchange="S.round.fmt=this.value;save();draw()"><option value="stroke" ${r.fmt=="stroke"?"selected":""}>Stroke play</option><option value="stb" ${r.fmt=="stb"?"selected":""}>Stableford</option></select></div>${stablefordCard(r)}
  <div class="c"><div class="hh"><button class="b o" style="width:60px" onclick="hole=Math.max(0,hole-1);draw()">◀</button><div class="hn"><small>HOLE</small>${hole+1}</div><button class="b o" style="width:60px" onclick="hole=Math.min(roundLength()-1,hole+1);draw()">▶</button></div>
  <div class="chips"><span><small>PAR${PARMISS[hole]?' (unknown)':''}</small>${PARMISS[hole]?'?':PAR[hole]}</span><span><small>${r.tee.toUpperCase()} · M</small>${TEES[r.tee]&&TEES[r.tee][hole]!=null?TEES[r.tee][hole]:'–'}</span><span><small>SI</small>${SI[hole]||'–'}</span></div>
  
  ${st("Strokes","s")}${st("Putts","p")}${st("Penalties","pen")}
  <div class="r"><button class="b ${h.f?"":"o"}" onclick="tg('f')">Fairway hit</button><button class="b ${h.g?"":"o"}" onclick="tg('g')">GIR</button><button class="b o" onclick="undo()">Undo</button></div>
- ${h.s?(()=>{const q=holeResult(h.s,PAR[hole]);return q.known?`<p><b>${q.label}</b> · ${r.fmt=="stb"?q.pts+" pts":(q.rel>0?"+":"")+q.rel}</p>`:`<p><b>Par unknown</b> · no score to par or Stableford points for this hole</p>`})():""}</div>
+ ${h.s?(()=>{const q=holeResult(h.s,PAR[hole],roundAllowances(r)?.[hole]||0);return q.known?`<p><b>${q.label}</b> · ${r.fmt=="stb"?q.pts+" pts":(q.rel>0?"+":"")+q.rel}</p>`:`<p><b>Par unknown</b> · no score to par or Stableford points for this hole</p>`})():""}</div>
  <div class="c tw"><table><tr><th>#</th>${PAR.slice(0,roundLength()).map((_,i)=>`<th onclick="hole=${i};draw()" style="${i==hole?"color:var(--go)":""}">${i+1}</th>`).join("")}</tr><tr><td>Par</td>${PAR.slice(0,roundLength()).map((p,i)=>`<td>${PARMISS[i]?'?':p}</td>`).join("")}</tr><tr><td>Scr</td>${r.h.map(x=>`<td>${x.s||"–"}</td>`).join("")}</tr></table></div>
  <div class="c"><div class="g tiles"><div>Front<div class="big">${r.fmt=="stb"?f.pts:f.st}</div></div><div>Back<div class="big">${r.fmt=="stb"?bk.pts:bk.st}</div></div><div>Total<div class="big">${r.fmt=="stb"?t.pts:t.st}</div></div></div>
  <p class="mu">To par ${relTxt(t)} · Putts ${t.pt} · Pens ${t.pe} · FIR ${t.fh}/${t.fn} · GIR ${t.gi} · Eagles ${t.cnt.eagle} · Birdies ${t.cnt.birdie} · Pars ${t.cnt.par} · Bogeys ${t.cnt.bogey} · Dbl+ ${t.cnt.dbl}</p>
- ${t.unk?`<p class='mu'><b>Par is unknown for ${t.unk} scored hole${t.unk>1?'s':''}.</b> Those holes count toward strokes, putts and penalties only, not toward score to par, Stableford points or birdie, par and bogey counts.</p>`:''}<p class="mu">Stableford is gross (no handicap strokes) because stroke indexes were not in the seed data.</p>
+ ${t.unk?`<p class='mu'><b>Par is unknown for ${t.unk} scored hole${t.unk>1?'s':''}.</b> Those holes count toward strokes, putts and penalties only, not toward score to par, Stableford points or birdie, par and bogey counts.</p>`:''}
  <button class="b" onclick="finish()">Finish round</button></div>`+hist()}
 function st(l,k){const h=S.round.h[hole];return `<div class="step"><span style="flex:1">${l}</span><button class="b o" onclick="ad('${k}',-1)">−</button><b>${h[k]}</b><button class="b" onclick="ad('${k}',1)">+</button></div>`}
 function ad(k,d){const h=S.round.h[hole];S.round.hist.push([hole,JSON.stringify(h)]);h[k]=Math.max(0,h[k]+d);save();draw()}
 function tg(k){const h=S.round.h[hole];S.round.hist.push([hole,JSON.stringify(h)]);h[k]=h[k]?0:1;save();draw()}
 function undo(){const x=S.round.hist.pop();if(x)S.round.h[x[0]]=JSON.parse(x[1]);save();draw()}
-function finish(){const r=S.round,t=tot(r);if(t.n<r.h.length&&!confirm(`Only ${t.n} holes scored. Finish anyway?`))return;S.rounds.push({date:new Date().toISOString().slice(0,10),tee:r.tee,courseId:r.courseId||S.cid,t,h:r.h});S.round=null;gpsStop();G.st="idle";save();alert(`Round saved: ${t.st} strokes (${relTxt(t)}), ${t.pts} Stableford pts.`);go("stats")}
+function finish(){const r=S.round,t=tot(r);if(t.n<r.h.length&&!confirm(`Only ${t.n} holes scored. Finish anyway?`))return;S.rounds.push({date:new Date().toISOString().slice(0,10),tee:r.tee,courseId:r.courseId||S.cid,t,h:r.h,format:r.fmt,playingHandicap:roundAllowances(r)?r.playingHandicap:null});S.round=null;gpsStop();G.st="idle";save();alert(`Round saved: ${t.st} strokes (${relTxt(t)}), ${t.pts} Stableford pts.`);go("stats")}
 function hist(){return S.rounds.length?`<div class="c"><h3>Round history</h3>${S.rounds.slice().reverse().map(r=>`<p>${r.date} · ${r.tee} · ${r.t.st} (${relTxt(r.t)}) · ${r.t.pts} pts</p>`).join("")}</div>`:""}
 let cad={d:155,wind:15,windDir:0,elev:0,mode:"carry"};
 function caddie(){const gd=dists();if(gd&&(gd.mid!=null||gd.tgt!=null)&&cad.auto!==false)cad.d=Math.round(gd.tgt!=null?gd.tgt:gd.mid);const e=effDist(+cad.d,cad),rc=recommend(e.eff,cad.mode),xw=Math.abs(e.cross);

@@ -121,10 +121,18 @@ function cardFor(L,ti){const tees=L.tees||[],ref=ti>=tees.length,T=ref?null:tees
 
 // ---- Scoring. A hole whose par is unknown (null) never contributes to score-to-par, Stableford points, par totals or birdie/par/bogey counts. ----
 const relLabel=d=>d<=-3?'Albatross':d==-2?'Eagle':d==-1?'Birdie':d==0?'Par':d==1?'Bogey':d==2?'Double bogey':'Triple+';
-function holeResult(s,par){if(!s)return null;if(par==null)return{known:false,rel:null,label:null,pts:null};const rel=s-par;return{known:true,rel,label:relLabel(rel),pts:Math.max(0,2+par-s)}}
-function scoreRound(h,par){let st=0,pt=0,pe=0,n=0,nk=0,unk=0,pa=0,stk=0,pts=0,fh=0,fn=0,gi=0;const cnt={eagle:0,birdie:0,par:0,bogey:0,dbl:0};
+function allocateStablefordStrokes(handicap,indexes){
+ if(!Number.isInteger(handicap)||![9,18].includes(indexes.length)||
+    indexes.some(i=>!Number.isInteger(i)||i<1||i>18)||
+    new Set(indexes).size!==indexes.length)return null;
+ const count=indexes.length, magnitude=Math.abs(handicap);
+ const order=[...indexes].sort((a,b)=>handicap<0?b-a:a-b);
+ return indexes.map(i=>Math.sign(handicap)*(Math.floor(magnitude/count)+(order.indexOf(i)<magnitude%count?1:0)));
+}
+function holeResult(s,par,allowance=0){if(!s)return null;if(par==null)return{known:false,rel:null,label:null,pts:null};const rel=s-par;return{known:true,rel,label:relLabel(rel),pts:Math.max(0,2+par-s+allowance)}}
+function scoreRound(h,par,allowances=[]){let st=0,pt=0,pe=0,n=0,nk=0,unk=0,pa=0,stk=0,pts=0,fh=0,fn=0,gi=0;const cnt={eagle:0,birdie:0,par:0,bogey:0,dbl:0};
  h.forEach((x,i)=>{if(!x||!x.s)return;n++;st+=x.s;pt+=x.p||0;pe+=x.pen||0;if(x.g)gi++;const pr=par[i];if(pr==null){unk++;return}
-  nk++;pa+=pr;stk+=x.s;pts+=Math.max(0,2+pr-x.s);if(pr>3){fn++;if(x.f)fh++}const d=x.s-pr;d<=-2?cnt.eagle++:d==-1?cnt.birdie++:d==0?cnt.par++:d==1?cnt.bogey++:cnt.dbl++});
+  nk++;pa+=pr;stk+=x.s;pts+=holeResult(x.s,pr,allowances[i]||0).pts;if(pr>3){fn++;if(x.f)fh++}const d=x.s-pr;d<=-2?cnt.eagle++:d==-1?cnt.birdie++:d==0?cnt.par++:d==1?cnt.bogey++:cnt.dbl++});
  return{st,pa,pt,pe,pts,n,nk,unk,fh,fn,gi,cnt,rel:stk-pa}}
 
 // ---- Remote mapping engine: proposals, validation, coverage (no imagery, no network) ----
@@ -171,7 +179,7 @@ const normProv=s=>s?(PROVS[String(s).trim().toLowerCase()]||null):null;
 function buildReviewed(fc){const holes={},hazards=[],fairways=[],greens=[];let boundary=[],n=0,skipped=0;
  (fc.features||[]).forEach(f=>{const p=f.properties||{};if(p.status!='human_verified'){skipped++;return}const g=f.geometry;if(!g)return;
   const ll=a=>a.map(q=>[q[1],q[0]]);n++;
-  if(p.kind=='hole_line'&&g.type=='LineString'&&p.hole){const h=holes[p.hole]=holes[p.hole]||{par:null,green:null,tee:null};h.line=ll(g.coordinates);h.dir='confirmed';h.lineUnverified=false;h.par=p.par||h.par;h.status='human_verified';h.tee=h.line[0]}
+  if(p.kind=='hole_line'&&g.type=='LineString'&&p.hole){const h=holes[p.hole]=holes[p.hole]||{par:null,green:null,tee:null};h.line=ll(g.coordinates);h.dir='confirmed';h.lineUnverified=false;h.par=p.par||h.par;h.status='human_verified';h.tee=h.tee||h.line[0]}
   else if(p.kind=='tee'&&g.type=='Point'&&p.hole){const h=holes[p.hole]=holes[p.hole]||{par:null,green:null};h.tee=[g.coordinates[1],g.coordinates[0]];h.status='human_verified'}
   else if(g.type=='Polygon'){const r=ll(g.coordinates[0]);if(p.kind=='green'){greens.push(r);if(p.hole){const h=holes[p.hole]=holes[p.hole]||{par:null,tee:null};h.greenPoly=r;h.status='human_verified'}}else if(p.kind=='fairway')fairways.push(r);else if(p.kind=='bunker')hazards.push({type:'bunker',name:'Bunker (human verified)',coords:r});else if(p.kind=='water')hazards.push({type:'water',name:'Water (human verified)',coords:r});else if(p.kind=='boundary')boundary=[r]}});
  Object.keys(holes).forEach(k=>{const h=holes[k];if(h.greenPoly){h.green=gEnds(h.tee||(h.line&&h.line[0])||h.greenPoly[0],h.greenPoly)}delete h.greenPoly});
@@ -197,4 +205,13 @@ async function gcRequest(f,url,key,o){o=o||{};const sleep=o.sleep||(ms=>new Prom
   if(r.status>=500){last=new GcErr('server','GolfCore server error ('+r.status+').');if(i<max-1){await sleep(1000*2**i);continue}throw last}
   throw new GcErr('http','GolfCore error '+r.status+(b.detail?': '+b.detail:''))}
  throw last}
-if(typeof module!=='undefined')module.exports={KLOOF_OSM,courseQuery,validateOsmPack,ringDistance,pathLen,validateHole,hungarian,assignHoles,continuity,axisEnds,proposeHoles,coverageTier,normProv,buildReviewed,relLabel,holeResult,scoreRound,cardFor,segX,crosses,within,touches,rad,hav,cen,pcen,pip,area,dens,gEnds,buildGeo,normName,sameCourse,classify,mergeGC,yd2m,POOR,REFUSE,svCheck,bestFix,svSet,svApply,gcRequest,GcErr};
+function nextTeeCandidate(geometry,current,position,accuracy){
+ if(!Number.isFinite(accuracy)||accuracy<0||accuracy>15)return null;
+ const tee=geometry?.holes?.[current+1]?.tee;
+ if(!tee||hav(position,tee)+accuracy>25)return null;
+ for(const [number,hole] of Object.entries(geometry.holes)){
+  if(+number!==current+1&&hole.tee&&hav(position,hole.tee)-accuracy<35)return null;
+ }
+ return current+1;
+}
+if(typeof module!=='undefined')module.exports={allocateStablefordStrokes,nextTeeCandidate,KLOOF_OSM,courseQuery,validateOsmPack,ringDistance,pathLen,validateHole,hungarian,assignHoles,continuity,axisEnds,proposeHoles,coverageTier,normProv,buildReviewed,relLabel,holeResult,scoreRound,cardFor,segX,crosses,within,touches,rad,hav,cen,pcen,pip,area,dens,gEnds,buildGeo,normName,sameCourse,classify,mergeGC,yd2m,POOR,REFUSE,svCheck,bestFix,svSet,svApply,gcRequest,GcErr};

@@ -1,11 +1,11 @@
 const PREFIX = 'fairway-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + '4.1.0-bulk-map-export';
+const CACHE = PREFIX + '4.2.0';
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path, scope).href;
 const INDEX = 'course-packs/index.json';
 const SHELL = [
   './', 'index.html', 'APPROVED_COURSES.json', INDEX,
-  'golf-core.js?v=4.1.0-green-recovery', 'hole-view.js?v=4.1.0', 'play.css?v=4.1.0',
+  'golf-core.js?v=4.2.0', 'hole-view.js?v=4.2.0', 'play.css?v=4.2.0',
   'assets/turf-grain.png', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
   'manifest.webmanifest', 'icon.svg'
 ];
