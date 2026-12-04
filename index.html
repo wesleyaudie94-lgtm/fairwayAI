@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fairway AI</title><link rel="stylesheet" href="vendor/maplibre-gl.css"><script src="vendor/maplibre-gl.js"></script><script src="golf-core.js?v=4.2.6-dev"></script><script src="recaps.js?v=4.3.1"></script><script src="hole-view.js?v=4.2.6-dev"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#090D0B">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fairway AI</title><link rel="stylesheet" href="vendor/maplibre-gl.css"><script src="vendor/maplibre-gl.js"></script><script src="golf-core.js?v=4.2.6-dev"></script><script src="copperleaf-import.js?v=4.4.0-copperleaf"></script><script src="recaps.js?v=4.4.0"></script><script src="hole-view.js?v=4.2.6-dev"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#090D0B">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 :root,[data-theme=dark]{--bg:#090D0B;--card:#141A16;--pn:#1C241F;--tx:#FFFFFF;--mu:#A5AEA7;--gr:#B7FF00;--go:#B7FF00;--on:#090D0B;--ln:#27312B;--sh:0 4px 16px rgba(0,0,0,.45);color-scheme:dark}
@@ -150,7 +150,7 @@ function toggleExpandedMap(){
  if(viewMode()==='hole'){renderHole();$('arttools').innerHTML=artTools()}else M?.resize();
 }
 function artTools(){return `<button onclick='fitGolf(false)'><span>⚑</span>FIT HOLE</button><button onclick='fitGolf(true)'><span>◎</span>MY GPS</button><button onclick='greenFocus()'><span>◉</span>GREEN MAP</button><button onclick='G.tgt=null;mapRefresh()'><span>×</span>CLEAR TARGET</button><button aria-label="Toggle full-screen map" onclick="toggleExpandedMap()"><span>&#x26F6;</span>${expandedMap?"EXIT MAP":"FULL MAP"}</button>`}
-function greenFocus(){const g=holeGeo();if(!g?.green?.mid){alert('No mapped green for this hole.');return}if(viewMode()!=='hole'){setView('hole')}artCentre=false;artGreen=true;artZoom=1;renderHole()}
+function greenFocus(){const g=holeGeo();if(!g?.green?.mid&&!g?.estimatedTarget){alert('No mapped green for this hole.');return}if(viewMode()!=='hole'){setView('hole')}artCentre=false;artGreen=true;artZoom=1;renderHole()}
 function addStroke(n){if(!S.round)return;const h=S.round.h[hole];S.round.hist.push([hole,JSON.stringify(h)]);h.s=Math.max(0,h.s+n);save();draw()}
 function mapRefresh(){if(tab!='play'||!$('gpsbox'))return;$('gpsbox').innerHTML=gpsBox();if($('arttools'))$('arttools').innerHTML=artTools();if($('distance-strip'))$('distance-strip').innerHTML=distanceStrip();if(viewMode()==='hole')renderHole();else upd()}
 function gpsBox(){const d=dists(),lab={idle:'GPS not started',wait:'Waiting for GPS\u2026',good:'GPS signal good',fair:'GPS signal fair',poor:'GPS accuracy poor (over 50 m): distances may be off by that much',err:G.msg}[G.st];
@@ -158,7 +158,7 @@ function gpsBox(){const d=dists(),lab={idle:'GPS not started',wait:'Waiting for 
  (G.pos&&!localGolfFix()?`<p class='mu'>GPS is outside this course's playing area or the fix is stale. Live playing distances are hidden. You can still inspect the hole.</p>`:'')+(d?`<div class='g tiles'>${d.okGreen?`<div>Front<div class='big'>${fm(d.front)}</div></div><div>Middle of green<div class='big'>${fm(d.mid)}</div></div><div>Back<div class='big'>${fm(d.back)}</div></div>`:''}</div>${d.tgt!=null?`<p class='mu'>Target <b>${fm(d.tgt)}</b>${d.remaining!=null?' · Middle remaining '+fm(d.remaining):''}</p>`:''}`+(d.basic?"<p class='mu'>Estimated target from the mapped playing line. Green edges and hazard strategy are unavailable.</p>":d.okGreen?`<p class='mu'>Check GPS and mapped green accuracy.</p>`:`<p class='mu'>No reliable green coordinates for this hole, so front, middle and back are not shown.</p>`)+(d.haz.length?`<div class='tw'><table>${d.haz.map(z=>`<tr><td>${esc(z.name)}</td><td><b>${Math.round(z.d)} m</b></td></tr>`).join('')}</table></div><p class='mu'>Mapped hazards within 250 m. They are not tied to a hole.</p>`:''):'')}
 let shotStart=null;
 let M=null,MW=null,artZoom=1,artCentre=false,artProjection=null,artAnchor=null,artGreen=false;
-const BUILD='4.3.1';
+const BUILD='4.4.0';
 let visualContext={};
 if(!S.playDesignVersion){S.mapView='hole';S.playDesignVersion='4';save()}
 const viewMode=()=>S.mapView==='satellite'?'satellite':S.mapView==='map'?'map':'hole';
@@ -166,7 +166,7 @@ function setView(v){if(v===viewMode())return;if(M){M.remove();M=null;MW=null}S.m
 function mapZoom(d){if(viewMode()==='hole'){artZoom=Math.max(.5,Math.min(4,artZoom*d));renderHole()}else if(M){d>1?M.zoomIn():M.zoomOut()}}
 function fitGolf(me){if(viewMode()==='hole'){artZoom=1;artCentre=me&&localGolfFix();artGreen=false;renderHole()}else{G.follow=me;G.fk=null;upd()}}
 function artTap(e){if(!artProjection)return;const svg=$('hole-svg'),m=svg.getScreenCTM();if(!m)return;const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const p=q.matrixTransform(m.inverse());G.tgt=artProjection.inverse(p.x,p.y);G.th=hole;mapRefresh()}
-function renderHole(){const slot=$('mapslot');if(!slot)return;const g=holeGeo()||{},b=courseGeo(S.cid),c=curC(),V=FairwayView,mid=g.green?.mid||g.estimatedTarget;
+function renderHole(){const slot=$('mapslot');if(!slot)return;const g=holeGeo()||{},b=courseGeo(S.cid)||(S.cid==='copperleaf-the-els-club'&&copperleafRoutes[hole+1]?{...copperleafReviewMap,boundary:[copperleafReviewMap.boundary]}:null),c=curC(),V=FairwayView,mid=g.green?.mid||g.estimatedTarget;
  const line=(g.line||[]).filter(V.valid),anchors=[...line,g.tee,...Object.values(g.green||{})].filter(V.valid);const has=anchors.length>0;
  const id=S.cid+':'+hole;if(artAnchor&&artAnchor.id!==id){artAnchor=null;artZoom=1;artCentre=false;artGreen=false}if(!artAnchor&&G.pos)artAnchor={id,p:G.pos.slice()};
  const fallback=(c&&c.lat!=null)?[c.lat,c.lng]:null;const overview=!has&&b?[...(b.boundary||[]),...(b.fairways||[]),...(b.greens||[]),...(b.tees||[]),...(b.hazards||[]).map(z=>z.coords)].flat().filter(V.valid):[];const points=artCentre&&G.pos?[G.pos]:has?anchors:overview.length?overview:[fallback].filter(V.valid);
@@ -249,7 +249,7 @@ function upd(){if(!M||MS.load!='ok')return;const f=feats(),gr=getComputedStyle(d
  if(key!=G.fk){const pts=h&&h.line||(b&&b.boundary[0])||null;if(pts){const bb=new maplibregl.LngLatBounds();pts.forEach(p=>bb.extend([p[1],p[0]]));M.fitBounds(bb,{padding:40,maxZoom:18,duration:0});G.fk=key}else if(c&&c.lat!=null){M.jumpTo({center:[c.lng,c.lat],zoom:14});G.fk=key}}
  if(localGolfFix()&&G.follow)M.easeTo({center:[G.pos[1],G.pos[0]],duration:300});else if(localGolfFix()&&!G.pf){M.jumpTo({center:[G.pos[1],G.pos[0]],zoom:16});G.pf=1}}
 function drawMap(){const s=$('mapslot');if(!s)return;if(viewMode()==='hole'){renderHole();return}if(viewMode()==='satellite'&&!aerialConfig()){s.innerHTML='<div class="warn">Satellite imagery is not configured. Add a licensed source in Settings. <button class="b o s" onclick="go(\'set\')">Settings</button></div>';return}initMap();if(!M){s.innerHTML=`<div class='warn'>Map unavailable: ${esc(window.maplibregl?MS.load:'MapLibre library did not load')}</div>`;return}s.appendChild(MW);M.resize();upd()}
-function mapCard(){const g=holeGeo(),c=curC(),b=courseGeo(S.cid);return `<div class='c golfcard premium-play'><div class='golfhead'><div><small>${esc(c?c.name:'Golf course')}</small><strong>Hole ${hole+1} · Par ${PAR[hole]??'?'}</strong></div><div class='r'><button class='b o s' aria-label='Previous hole' onclick='hole=Math.max(0,hole-1);draw()'>‹</button><button class='b o s' aria-label='Next hole' onclick='hole=Math.min(roundLength()-1,hole+1);draw()'>›</button></div></div><div class='mapmodes'>${[['hole','Illustrated'],['satellite','Satellite'],['map','Street map']].map(([v,l])=>`<button class='${viewMode()===v?'on':''}' onclick='setView("${v}")'>${l}</button>`).join('')}</div><div class='holebar'>${Array.from({length:5},(_,i)=>Math.min(roundLength()-5,Math.max(0,hole-2))+i).map(i=>`<button class='${i===hole?'active':''}' onclick='hole=${i};draw()'>${i+1}</button>`).join('')}</div><p class='holemeta'>PAR ${PAR[hole]??'–'} · ${TEES[S.round?.tee]?.[hole]??'–'} M · SI ${SI[hole]??'–'}</p><div id='distance-strip' class='distance-strip'>${distanceStrip()}</div>${copperleafPinReview('green')}${copperleafPinReview('tee')}<div class='artstage ${expandedMap?"expanded-stage":""}'><div id='mapslot'></div><div id='arttools' class='arttools'>${artTools()}</div></div><div class='artfooter'><div class='shot-count'><b>${S.round?.h?.[hole]?.s||0}</b><small>SHOTS</small></div><button class='b s' onclick='go(&quot;caddie&quot;)'>✦ AI Strategy</button><button aria-label='Remove stroke' class='b o s' onclick='addStroke(-1)'>−</button><button aria-label='Add stroke' class='b o s' onclick='addStroke(1)'>+</button></div><div class='play-quick'><button class='b gps-action' onclick='gpsStart()'>${G.st==='err'?'Retry GPS':'Start GPS'}</button><button class='b o' onclick='go(&quot;bag&quot;)'>Club distances</button><button class='b o' onclick='trackGpsShot()'>${shotStart?.courseId===S.cid&&shotStart?.hole===hole?'Finish GPS shot':'Start GPS shot'}</button><select id='gps-video-club' aria-label='Club for GPS video'><option value=''>Choose club</option>${S.bag.map(club=>`<option value="${esc(club.name)}">${esc(club.name)}</option>`).join('')}</select><button class='b o' onclick='recordGpsClip()'>Record GPS video</button></div><label class='auto-advance'><input type='checkbox' ${S.autoAdvance?"checked":""} onchange='S.autoAdvance=this.checked;teeCandidate=null;save()'> Auto-advance at the next tee</label><div id='gpsbox'>${gpsBox()}</div>
+function mapCard(){const g=holeGeo(),c=curC(),b=courseGeo(S.cid);return `<div class='c golfcard premium-play'><div class='golfhead'><div><small>${esc(c?c.name:'Golf course')}</small><strong>Hole ${hole+1} · Par ${PAR[hole]??'?'}</strong></div><div class='r'><button class='b o s' aria-label='Previous hole' onclick='hole=Math.max(0,hole-1);draw()'>‹</button><button class='b o s' aria-label='Next hole' onclick='hole=Math.min(roundLength()-1,hole+1);draw()'>›</button></div></div><div class='mapmodes'>${[['hole','Illustrated'],['satellite','Satellite'],['map','Street map']].map(([v,l])=>`<button class='${viewMode()===v?'on':''}' onclick='setView("${v}")'>${l}</button>`).join('')}</div><div class='holebar'>${Array.from({length:5},(_,i)=>Math.min(roundLength()-5,Math.max(0,hole-2))+i).map(i=>`<button class='${i===hole?'active':''}' onclick='hole=${i};draw()'>${i+1}</button>`).join('')}</div><p class='holemeta'>PAR ${PAR[hole]??'–'} · ${TEES[S.round?.tee]?.[hole]??'–'} ${useCopperleafCard(curC(),S.card[S.cid])?'card':'M'} · SI ${SI[hole]??'–'}</p><div id='distance-strip' class='distance-strip'>${distanceStrip()}</div>${copperleafImportPanel()}${copperleafPinReview('green')}${copperleafPinReview('tee')}<div class='artstage ${expandedMap?"expanded-stage":""}'><div id='mapslot'></div><div id='arttools' class='arttools'>${artTools()}</div></div><div class='artfooter'><div class='shot-count'><b>${S.round?.h?.[hole]?.s||0}</b><small>SHOTS</small></div><button class='b s' onclick='go(&quot;caddie&quot;)'>✦ AI Strategy</button><button aria-label='Remove stroke' class='b o s' onclick='addStroke(-1)'>−</button><button aria-label='Add stroke' class='b o s' onclick='addStroke(1)'>+</button></div><div class='play-quick'><button class='b gps-action' onclick='gpsStart()'>${G.st==='err'?'Retry GPS':'Start GPS'}</button><button class='b o' onclick='go(&quot;bag&quot;)'>Club distances</button><button class='b o' onclick='trackGpsShot()'>${shotStart?.courseId===S.cid&&shotStart?.hole===hole?'Finish GPS shot':'Start GPS shot'}</button><select id='gps-video-club' aria-label='Club for GPS video'><option value=''>Choose club</option>${S.bag.map(club=>`<option value="${esc(club.name)}">${esc(club.name)}</option>`).join('')}</select><button class='b o' onclick='recordGpsClip()'>Record GPS video</button></div><label class='auto-advance'><input type='checkbox' ${S.autoAdvance?"checked":""} onchange='S.autoAdvance=this.checked;teeCandidate=null;save()'> Auto-advance at the next tee</label><div id='gpsbox'>${gpsBox()}</div>
  <p class='mu'>${viewMode()==='map'?'Basemap: OpenFreeMap · © OpenMapTiles. ':viewMode()==='satellite'?'Satellite: '+esc(aerialConfig()?.credit||'not configured')+'. ':''}Data © OpenStreetMap contributors. Nearby shapes may belong to other holes. Distances require actual coordinates.</p>
  ${g&&(g.line||g.green||g.tee)?'':`<div class='warn'>${b?'No usable mapped centreline for hole '+(hole+1)+' in OpenStreetMap.':'No hole geometry loaded for '+esc(c?c.name:'this course')+'.'} Distances to the green are not available. <button class='b o s' onclick='go(&quot;courses&quot;)'>Load hole map</button></div>`}
  ${g?.line&&!g.tee&&!g.green?`<div class='warn'>The mapped line for hole ${hole+1} is unverified: its direction could not be confirmed, so no tee or green is taken from it (shown dashed grey).</div>`:''}
@@ -296,8 +296,38 @@ const gcBase=()=>gcProxy()?gcProxy().replace(/\/+$/,'')+'/v1':GCB;
 function setProxy(){const v=$('gcp').value.trim();try{const u=new URL(v);if(u.protocol!=='https:')throw 0;localStorage.setItem('fw-gcproxy',u.origin)}catch(e){alert('Enter the full https address of your Worker, for example https://fairway-golfcore-proxy.yourname.workers.dev');return}draw()}
 function selLay(id,i){S.card[id]={l:+i,t:0};if(S.cid==id)applyCourse();save();draw()}
 function selTee(id,i){S.card[id].t=+i;if(S.cid==id)applyCourse();save();draw()}
+const copperleafMensCard = {"par":[4,4,3,5,3,4,4,5,4,4,5,4,4,3,5,4,3,4],"si":[5,15,9,11,13,1,17,7,3,6,14,2,16,10,8,12,18,4],"tees":{"Black":[507,444,278,696,213,462,398,609,502,502,656,462,420,220,634,359,196,495],"Yellow":[437,407,260,621,186,408,372,609,442,443,583,425,367,199,595,328,162,462],"White":[424,387,210,596,174,396,337,551,430,427,560,401,352,179,595,302,151,423],"Blue":[417,384,179,492,166,346,220,528,348,344,490,337,347,157,519,299,142,402],"Red":[351,317,179,492,140,346,220,468,348,344,490,337,280,153,420,243,133,335]}};
+function useCopperleafCard(course, selection) {
+  if (course?.id !== 'copperleaf-the-els-club') return false;
+  const layout = course.gcd?.layouts?.[selection?.l];
+  return !layout?.tees?.[selection?.t];
+}
+function copperleafScorecard() {
+  if (curC()?.id !== 'copperleaf-the-els-club') return '';
+  const {par, si, tees} = copperleafMensCard;
+  const names = Object.keys(tees);
+  const rows = [];
+  const sumRange = (values, start, end) => values.slice(start,end).reduce((a,b)=>a+b,0);
+  function row(values) {
+    return '<tr>'+values.map((v,i)=>i===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>';
+  }
+  function total(label,start,end) {
+    return row([label,sumRange(par,start,end),'–',...names.map(n=>sumRange(tees[n],start,end))]);
+  }
+  for(let i=0;i<18;i++){
+    rows.push(row([i+1,par[i],si[i],...names.map(n=>tees[n][i])]));
+    if(i===8) rows.push(total('Out',0,9));
+  }
+  rows.push(total('In',9,18),total('Total',0,18));
+  return '<details class="c"><summary>Copperleaf men’s scorecard</summary><p>Lengths as supplied. The card shows metres, but the unit is unconfirmed. Use live GPS for playing distances.</p><div style="overflow-x:auto"><table cellpadding="4"><thead><tr>'+['Hole','Par','SI',...names].map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div></details>';
+}
+
 function applyCourse(){const c=curC(),k=c&&S.card[c.id];PARNOTE='';PARMISS.fill(false);Object.keys(TEES).forEach(x=>delete TEES[x]);SI.fill(null);
- if(c&&k&&c.gcd&&c.gcd.layouts[k.l]){const L=c.gcd.layouts[k.l],cd=cardFor(L,k.t);
+ if(useCopperleafCard(c,k)){
+    PAR.splice(0,18,...copperleafMensCard.par);
+    SI.splice(0,18,...copperleafMensCard.si);
+    for(const [tee,lengths] of Object.entries(copperleafMensCard.tees)) TEES[tee]=lengths.slice();
+  } else if(c&&k&&c.gcd&&c.gcd.layouts[k.l]){const L=c.gcd.layouts[k.l],cd=cardFor(L,k.t);
   PAR.splice(0,18,...cd.par);cd.par.forEach((p,i)=>{PARMISS[i]=p==null});SI.splice(0,18,...cd.si);TEES[cd.label]=cd.yards;
   const ms=cd.par.map((p,i)=>p==null&&i<cd.nHoles?i+1:0).filter(Boolean);
   if(ms.length)PARNOTE=`Par is not recorded for hole${ms.length>1?'s':''} ${ms.join(', ')} on ${cd.label}. ${ms.length>1?'Those holes are':'That hole is'} left out of score to par, Stableford points and birdie, par and bogey counts.${cd.source=='tee'?' Pick "Layout reference card" in the tee list if you would rather use the layout\u2019s own par.':''}`;
@@ -434,7 +464,7 @@ function copperleafPinReview(kind){
  const label=kind==='tee'?'tee box':'green';
  const saved=S.copperleafPins?.[kind==='tee'?'tees':hole+1];
  const savedPin=kind==='tee'?saved?.[hole+1]:saved;
- const guess=(kind==='tee'?copperleafReviewMap.teeGuesses:copperleafReviewMap.guesses)[hole+1];
+ const guess=copperleafGuess(kind,hole+1);
  const draft=copperleafDraft?.hole===hole&&copperleafDraft.kind===kind?copperleafDraft:null;
  const pin=draft?.point||savedPin||guess;
  const zoom=draft?.zoom&&draft.point;
@@ -459,7 +489,7 @@ function copperleafPinReview(kind){
   ${draft?.point?'<button class="b o s" onclick="zoomCopperleafGreen()">'+(zoom?'Show course':'Zoom at pin')+'</button>':''}
   ${draft?'<button class="b o s" onclick="cancelCopperleafPin()">Cancel</button>':''}
   </div>
-  <p class="mu">Pins are saved on this device. Only confirmed green pins are used for green distances. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+  <p class="mu">Pins are saved on this device. Imported endpoints show estimated target distances until confirmed. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
   <a href="https://copper-leaf.co.za/the-course/" target="_blank" rel="noopener">Club hole flyovers</a>
  </details>`;
 }
@@ -492,7 +522,7 @@ function pickCopperleafPin(event,kind){
  const editing=copperleafDraft?.hole===hole&&copperleafDraft.kind===kind;
  if(!editing){
   const saved=kind==='tee'?S.copperleafPins?.tees?.[hole+1]:S.copperleafPins?.[hole+1];
-  const guess=(kind==='tee'?copperleafReviewMap.teeGuesses:copperleafReviewMap.guesses)[hole+1];
+  const guess=copperleafGuess(kind,hole+1);
   if(saved||guess)return;
  }
  const svg=event.currentTarget,matrix=svg.getScreenCTM();
@@ -510,7 +540,7 @@ function pickCopperleafPin(event,kind){
 }
 
 function saveCopperleafPin(kind){
- const guess=(kind==='tee'?copperleafReviewMap.teeGuesses:copperleafReviewMap.guesses)[hole+1];
+ const guess=copperleafGuess(kind,hole+1);
  const point=copperleafDraft?.hole===hole&&copperleafDraft.kind===kind?copperleafDraft.point:guess;
  if(!FairwayView.valid(point)||!pip(point,copperleafReviewMap.boundary))return;
  S.copperleafPins||={};
@@ -700,7 +730,12 @@ function exportCoursePack(id){const c=S.courses.find(x=>x.id===id),b=S.geoBy[id]
 function applyOsm(id,j){const c=S.courses.find(x=>x.id===id);if(!c)throw Error('Select a course first');const r=buildGeo(validateOsmPack(j,c).elements,c);if(r.status==='D'){if(!S.geoBy[id])S.geoBy[id]=r.geo;CM='No safely associated playable features returned for '+c.name+'. Existing saved geometry retained. '+r.notes.join('; ')}else{S.geoBy[id]=r.geo;S.rawPacks[id]={elements:j.elements,source:'OpenStreetMap contributors (ODbL)',fetched:new Date().toISOString()};c.status=r.status;c.src='OpenStreetMap, unverified';if(r.par)c.par=r.par;if(S.cid===id)applyCourse();G.fk=null;CM=c.name+': '+r.nh+' numbered hole lines, '+r.ng+' greens, '+r.geo.fairways.length+' fairways, '+r.geo.hazards.length+' hazards; '+r.excluded+' excluded. '+(r.geo.hasBoundary?'Boundary available.':'No reliable boundary.')+' Missing green: '+(Array.from({length:c.holes||18},(_,i)=>i+1).filter(n=>!r.geo.holes[n]?.green).join(', ')||'none')+'. OSM geometry is not human verified.'}DG.geo[id]={ok:true,t:Date.now(),msg:CM};save()}
 async function importOsmFile(input){const id=S.cid;try{const f=input.files[0];if(!f)return;if(f.size>20000000)throw Error('File exceeds 20 MB');applyOsm(id,JSON.parse(await f.text()))}catch(e){CM='Import failed: '+e.message}draw()}
 function exportOsmQuery(){const c=curC();try{const q=courseQuery(c);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([q],{type:'text/plain'}));a.download='fairway-osm-query.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){CM=e.message;draw()}}
-function holeGeo(){const b=courseGeo(S.cid);let g=null;if(b)g={...(b.holes[hole+1]||{}),hazards:b.hazards};else if(S.geo&&S.geo[hole+1])g=S.geo[hole+1];const sv=(S.survey[S.cid]||{})[hole+1];const pin=S.cid==='copperleaf-the-els-club'&&S.copperleafPins?.[hole+1];if(!g?.green&&FairwayView.valid(pin))g={...g,green:{mid:pin},greenSrc:'map-confirmed'};const tee=S.cid==='copperleaf-the-els-club'&&S.copperleafPins?.tees?.[hole+1];if(!g?.tee&&FairwayView.valid(tee))g={...g,tee,teeSrc:'map-confirmed'};return sv?svApply(g,sv):g}
+function holeGeo(){const b=courseGeo(S.cid);let g=null;if(b)g={...(b.holes[hole+1]||{}),hazards:b.hazards};else if(S.geo&&S.geo[hole+1])g=S.geo[hole+1];if(S.cid==='copperleaf-the-els-club' && copperleafRoutes[hole+1]){
+ const route=copperleafRoutes[hole+1];
+ g={line:route,estimatedTarget:route.at(-1),...g};
+ }
+ const sv=(S.survey[S.cid]||{})[hole+1];const pin=S.cid==='copperleaf-the-els-club'&&S.copperleafPins?.[hole+1];if(!g?.green&&FairwayView.valid(pin))g={...g,green:{mid:pin},greenSrc:'map-confirmed'};const tee=S.cid==='copperleaf-the-els-club'&&S.copperleafPins?.tees?.[hole+1];if(!g?.tee&&FairwayView.valid(tee))g={...g,tee,teeSrc:'map-confirmed'};if(S.cid==='copperleaf-the-els-club' && copperleafRoutes[hole+1] && !g?.tee)g={...g,tee:copperleafRoutes[hole+1][0],teeSrc:'personal estimate'};
+ return sv?svApply(g,sv):g}
 function cover(c){const b=courseGeo(c.id),hs=b?Object.values(b.holes):[],sv=S.survey[c.id]||{};return{sc:c.gcd&&c.gcd.layouts.some(l=>l.holes.length)?'fetched':c.id=='kloof'?'seed, unverified':c.gc&&c.gc.coverage&&c.gc.coverage.scorecard?'available, not fetched':'no',bd:!!(b&&b.hasBoundary),nh:hs.filter(h=>h.line).length,ng:hs.filter(h=>h.green).length,nz:b?b.hazards.length:0,sv:Object.keys(sv).filter(n=>Object.keys(sv[n]).length).length,hv:!!(b&&b.verified=='human')}}
 const SVL={tee:'Tee',front:'Green front',mid:'Green middle',back:'Green back'};
 function mark(k){const f=bestFix(G.buf||[],Date.now());if(!f){alert('No recent GPS fix. Press Start GPS, wait for a reading, then try again.');return}const v=svCheck(f.acc);
@@ -768,9 +803,9 @@ const roundLength=()=>S.round?.h?.length||Math.min(18,curC()?.holes||18);
 function newRound(){S.round={courseId:S.cid,tee:TEES[S.prof.tee]?S.prof.tee:Object.keys(TEES)[0],fmt:"stroke",h:PAR.slice(0,roundLength()).map(()=>({s:0,p:0,f:0,g:0,pen:0})),hist:[]};hole=0;save();go("play");gpsStart()}
 function play(){if(!S.prof)return onboard();const r=S.round;if(!r)return `<h1>Play Golf</h1><div class="c"><button class="b" onclick="newRound()">Start round</button></div>`+hist();
  const h=r.h[hole],f=tot(r,0,9),bk=tot(r,9,18),t=tot(r);
- return `${mapCard()}${parWarn()}<div class="r"><select onchange="S.round.tee=this.value;save();draw()">${Object.keys(TEES).map(k=>`<option ${k==r.tee?"selected":""}>${k}</option>`).join("")}</select><select onchange="S.round.fmt=this.value;save();draw()"><option value="stroke" ${r.fmt=="stroke"?"selected":""}>Stroke play</option><option value="stb" ${r.fmt=="stb"?"selected":""}>Stableford</option></select></div>${stablefordCard(r)}
+ return `${mapCard()}${parWarn()}${copperleafScorecard()}<div class="r"><select onchange="S.round.tee=this.value;save();draw()">${Object.keys(TEES).map(k=>`<option ${k==r.tee?"selected":""}>${k}</option>`).join("")}</select><select onchange="S.round.fmt=this.value;save();draw()"><option value="stroke" ${r.fmt=="stroke"?"selected":""}>Stroke play</option><option value="stb" ${r.fmt=="stb"?"selected":""}>Stableford</option></select></div>${stablefordCard(r)}
  <div class="c"><div class="hh"><button class="b o" style="width:60px" onclick="hole=Math.max(0,hole-1);draw()">◀</button><div class="hn"><small>HOLE</small>${hole+1}</div><button class="b o" style="width:60px" onclick="hole=Math.min(roundLength()-1,hole+1);draw()">▶</button></div>
- <div class="chips"><span><small>PAR${PARMISS[hole]?' (unknown)':''}</small>${PARMISS[hole]?'?':PAR[hole]}</span><span><small>${r.tee.toUpperCase()} · M</small>${TEES[r.tee]&&TEES[r.tee][hole]!=null?TEES[r.tee][hole]:'–'}</span><span><small>SI</small>${SI[hole]||'–'}</span></div>
+ <div class="chips"><span><small>PAR${PARMISS[hole]?' (unknown)':''}</small>${PARMISS[hole]?'?':PAR[hole]}</span><span><small>${r.tee.toUpperCase()} · ${useCopperleafCard(curC(),S.card[S.cid])?'card':'M'}</small>${TEES[r.tee]&&TEES[r.tee][hole]!=null?TEES[r.tee][hole]:'–'}</span><span><small>SI</small>${SI[hole]||'–'}</span></div>
  
  ${st("Strokes","s")}${st("Putts","p")}${st("Penalties","pen")}
  <div class="r"><button class="b ${h.f?"":"o"}" onclick="tg('f')">Fairway hit</button><button class="b ${h.g?"":"o"}" onclick="tg('g')">GIR</button><button class="b o" onclick="undo()">Undo</button></div>

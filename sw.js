@@ -1,5 +1,5 @@
 const PREFIX = 'fairway-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + '4.3.1';
+const CACHE = PREFIX + '4.4.0-copperleaf-test-1';
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path, scope).href;
 const INDEX = 'course-packs/index.json';
@@ -7,7 +7,7 @@ const SHELL = [
   './', 'index.html', 'APPROVED_COURSES.json', INDEX, 'course-packs/context.json', 'course-packs/scorecards.json',
   'golf-core.js?v=4.2.6-dev', 'hole-view.js?v=4.2.6-dev', 'play.css?v=4.2.6-dev',
   'assets/turf-grain.png', 'assets/fairway-detail.png', 'assets/sand-grain.png', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
-  'manifest.webmanifest', 'icon.svg', 'recaps.js?v=4.3.1'
+  'copperleaf-import.js?v=4.4.0-copperleaf', 'manifest.webmanifest', 'icon.svg', 'recaps.js?v=4.4.0'
 ];
 const packPath = file => /^(?:kloof|(?:node|way|relation)-\d+|layout-[a-z0-9]+(?:-[a-z0-9]+)*)\.json$/.test(file);
 
